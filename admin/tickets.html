@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket Tiers | Msanii Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/styles/style.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+</head>
+<body>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-brand">
+        <span class="brand-mark">M</span>
+        <span class="admin-brand-text">MSANII Admin</span>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item" href="index.html"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+        <a class="admin-nav-item active" href="tickets.html"><i class="bi bi-ticket"></i><span>Ticket Tiers</span></a>
+        <a class="admin-nav-item" href="events.html"><i class="bi bi-calendar3"></i><span>Events</span></a>
+        <a class="admin-nav-item" href="payout.html"><i class="bi bi-wallet2"></i><span>Payout &amp; Ledger</span></a>
+        <a class="admin-nav-item" href="attendees.html"><i class="bi bi-people"></i><span>Attendees</span></a>
+        <a class="admin-nav-item" href="gate-scanner.html"><i class="bi bi-camera"></i><span>Gate Scanner</span></a>
+        <div class="admin-nav-divider"></div>
+        <a class="admin-nav-item" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
+        <a class="admin-nav-item" href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a>
+      </nav>
+    </aside>
+    <div class="admin-sidebar-overlay" id="sidebarOverlay"></div>
+    <button class="admin-sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <input type="text" class="admin-search" placeholder="Search tiers…" id="adminSearch">
+        </div>
+        <div class="admin-profile-wrap">
+          <div class="admin-user">
+            <div class="admin-user-avatar">MS</div>
+            <div class="admin-user-info">
+              <div class="name" id="adminUserName">Maya Sol</div>
+              <div class="role">Artist &amp; Account Holder</div>
+            </div>
+          </div>
+          <div class="admin-profile-menu" id="adminProfileMenu">
+            <a class="admin-profile-item" href="profile.html"><i class="bi bi-person"></i> Profile</a>
+            <a class="admin-profile-item" href="#" id="logoutLink"><i class="bi bi-box-arrow-right"></i> Logout</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-tab-content">
+        <div class="admin-card rounded-0">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h5 class="admin-heading">Active Tiers</h5>
+              <div class="text-muted small" id="currentEventLabel">Loading…</div>
+            </div>
+            <div class="d-flex gap-2">
+              <select class="form-select rounded-0 admin-event-select" id="eventSelect" aria-label="Select event"></select>
+              <button class="btn btn-gradient rounded-0" id="addTierBtn"><i class="bi bi-plus-lg"></i> Add Tier</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table" id="tiersTable">
+              <thead>
+                <tr>
+                  <th style="width:22%;">Tier</th>
+                  <th style="width:14%;">Price</th>
+                  <th style="width:16%;">Sold / Total</th>
+                  <th style="width:18%;">Sales Progress</th>
+                  <th style="width:20%;">Status</th>
+                  <th style="width:10%;">Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div id="tiersEmpty" class="text-muted text-center py-4" style="display:none;">No tiers configured for this event.</div>
+          </div>
+          <div id="tiersEmpty" class="text-muted text-center py-4" style="display:none;">No tiers configured for this event.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Tier Modal -->
+  <div class="modal fade" id="tierModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-0">
+        <div class="modal-header">
+          <h5 class="modal-title" id="tierModalTitle">Add Ticket Tier</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="tierForm">
+            <input type="hidden" name="tierId" id="editTierId">
+            <div class="mb-3">
+              <label class="form-label">Tier Name</label>
+              <input type="text" class="form-control rounded-0" name="name" placeholder="e.g. VIP Backstage" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Price (USD)</label>
+              <input type="number" class="form-control rounded-0" name="price" min="0" step="1" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Total Quantity</label>
+              <input type="number" class="form-control rounded-0" name="quantity" min="1" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Perks / Description</label>
+              <textarea class="form-control rounded-0" name="perks" rows="3" placeholder="e.g. Backstage access · Meet &amp; greet"></textarea>
+            </div>
+            <div class="d-flex gap-2 justify-content-end mt-4">
+              <button type="button" class="btn btn-ghost rounded-0" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-gradient rounded-0">Save Tier</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-widget fixed">
+    <button class="demo-btn" id="demoResetBtn" title="Reset demo data">
+      <i class="bi bi-arrow-clockwise"></i> Reset Demo Data
+    </button>
+    <div class="demo-status">Demo mode · localStorage active</div>
+  </div>
+  <div class="demo-toast" id="demoToast">Demo data reset to defaults.</div>
+
+  <nav class="mobile-nav">
+    <a href="index.html"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+    <a href="tickets.html" class="active"><i class="bi bi-ticket"></i><span>Tiers</span></a>
+    <a href="events.html"><i class="bi bi-calendar3"></i><span>Events</span></a>
+    <a href="attendees.html"><i class="bi bi-people"></i><span>Attendees</span></a>
+    <a href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/admin-common.js"></script>
+  <script src="assets/js/tickets.js"></script>
+</body>
+</html>

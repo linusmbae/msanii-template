@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maya Sol — Artist-Owned Ticketing</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand brand d-flex align-items-center" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>MSANII</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto nav-links">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="ticket.html">Lookup Ticket</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <span class="hero-badge"><i class="bi bi-star-fill"></i> Direct Artist Checkout — No Middleman</span>
+          <h1 id="heroTitle">Midnight Garden<br>Live in Concert</h1>
+          <p class="lead" id="heroLead">Maya Sol headlines an intimate, candlelit evening of neo-soul and live instrumentation at The Echo Hall. Limited capacity — buy direct from the artist.</p>
+          <div class="event-meta" id="heroMeta">
+            <span class="event-chip"><i class="bi bi-calendar-event"></i> Sat, Mar 15 · 8:00 PM</span>
+            <span class="event-chip"><i class="bi bi-geo-alt"></i> The Echo Hall, Downtown</span>
+            <span class="event-chip"><i class="bi bi-ticket"></i> 165 Capacity</span>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-gradient rounded-0 px-4 py-3" id="heroBuyBtn">Buy Ticket</button>
+            <a href="event.html" class="btn btn-ghost rounded-0 px-4 py-3">View All Events</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-visual">
+            <img id="heroImage" src="assets/img/placeholder.svg" alt="Event">
+            <div class="hero-chip"><i class="bi bi-play-circle"></i> Live Stream Available</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Vibe (teaser) -->
+  <section class="section section-alt" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-title">The Vibe</div>
+          <p class="section-subtitle">An intimate, candlelit evening of neo-soul and live instrumentation. Maya Sol headlines with special guests. Once they're gone, they're gone.</p>
+          <div class="vibe-stats">
+            <div class="stat-card"><span class="value" id="statCapacity">165</span><span class="label">Featured Capacity</span></div>
+            <div class="stat-card"><span class="value" id="statTiers">3</span><span class="label">Ticket Tiers</span></div>
+            <div class="stat-card"><span class="value">100%</span><span class="label">Wired Direct to Artist</span></div>
+          </div>
+          <a href="about.html" class="btn btn-ghost rounded-0 mt-3">More about Maya →</a>
+        </div>
+        <div>
+          <div class="about-visual">
+            <img id="aboutImage" src="assets/img/placeholder.svg" alt="Maya Sol">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticket Tiers (featured event) -->
+  <section class="section" id="tickets">
+    <div class="container">
+      <div class="text-center mb-60">
+        <div class="section-title" id="ticketsTitle">Ticket Tiers</div>
+        <p class="section-subtitle">Choose your experience for the featured event. Every dollar wires directly to the artist's connected payout account.</p>
+      </div>
+      <div class="tier-grid" id="tierGrid">
+        <!-- tiers injected by state.js -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-5 border-top" style="border-color: var(--msanii-border) !important;">
+    <div class="container text-center">
+      <p class="mb-0" style="color: var(--msanii-text-muted); font-size: 0.9rem;">
+        &copy; <span id="year"></span> Maya Sol · Artist-Owned Ticketing &amp; Verification · Demo Prototype
+      </p>
+    </div>
+  </footer>
+
+  <!-- Demo Controls Widget -->
+  <div class="demo-widget">
+    <button class="demo-btn rounded-0" id="demoResetBtn" title="Reset demo data">
+      <i class="bi bi-arrow-clockwise"></i> Reset Demo Data
+    </button>
+    <div class="demo-status">Demo mode · localStorage active</div>
+  </div>
+  <div class="demo-toast" id="demoToast">Demo data reset to defaults.</div>
+
+  <!-- Checkout Modal -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-0">
+        <div class="modal-header">
+          <h5 class="modal-title">Secure Checkout — <span id="checkoutTierName"></span></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="trust-badge">
+            <i class="bi bi-shield-check-lg"></i>
+            <span>Direct Artist Checkout — 100% of funds wire directly to <strong id="checkoutArtistName">Maya Sol</strong>'s connected payout account.</span>
+          </div>
+          <form id="checkoutForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control rounded-0" name="attendeeName" placeholder="Alex Rivera" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control rounded-0" name="email" placeholder="alex@example.com" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control rounded-0" name="phone" placeholder="+1 (555) 000-0000" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Ticket Tier</label>
+                <select class="form-select rounded-0" name="tierId" id="checkoutTierSelect" required></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Quantity</label>
+                <select class="form-select rounded-0" name="quantity" id="checkoutQuantity">
+                  <option value="1">1 Ticket</option>
+                  <option value="2">2 Tickets</option>
+                  <option value="4">4 Tickets</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Payment Method</label>
+              <div class="payment-options">
+                <label class="payment-option active rounded-0"><input type="radio" name="paymentMethod" value="card" checked><i class="bi bi-credit-card"></i>Card</label>
+                <label class="payment-option rounded-0"><input type="radio" name="paymentMethod" value="mobile"><i class="bi bi-phone"></i>Mobile Money</label>
+                <label class="payment-option rounded-0"><input type="radio" name="paymentMethod" value="bank"><i class="bi bi-building"></i>Bank Transfer</label>
+              </div>
+            </div>
+            <div class="text-end mt-3" id="checkoutTotal"></div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost rounded-0" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-gradient rounded-0 px-4" id="checkoutPayBtn">
+            <span class="pay-label">Pay &amp; Get Ticket</span>
+            <span class="processing-spinner d-none" id="checkoutSpinner">
+              <span class="spinner-border spinner-border-sm" role="status"></span> Processing…
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/checkout.js"></script>
+  <script>
+    (function () {
+      const artist = msaniiGetArtist();
+      const featured = msaniiGetEvent();
+      const featuredTiers = msaniiGetTiers(featured.id);
+
+      // Hero
+      document.getElementById('heroTitle').innerHTML = featured.title;
+      document.getElementById('heroLead').textContent = featured.description;
+      const when = msaniiEventWhen(featured);
+      document.getElementById('heroMeta').innerHTML = `
+        <span class="event-chip"><i class="bi bi-calendar-event"></i> ${when.dateStr} · ${when.timeStr}</span>
+        <span class="event-chip"><i class="bi bi-geo-alt"></i> ${featured.venue}</span>
+        <span class="event-chip"><i class="bi bi-ticket"></i> ${featured.totalCapacity} Capacity</span>
+      `;
+      const heroImg = document.getElementById('heroImage');
+      if (featured.image) heroImg.src = featured.image;
+      document.getElementById('aboutImage').src = featured.image || 'assets/img/placeholder.svg';
+      document.getElementById('statCapacity').textContent = featured.totalCapacity;
+      document.getElementById('statTiers').textContent = featuredTiers.length;
+      document.getElementById('checkoutArtistName').textContent = artist.name;
+      document.getElementById('ticketsTitle').textContent = 'Ticket Tiers — ' + featured.title;
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Hero buy -> first tier of featured event
+      document.getElementById('heroBuyBtn').addEventListener('click', function () {
+        const first = featuredTiers.find(t => t.active);
+        if (first) window.MsaniiCheckout.open(featured.id, first.id);
+        else alert('No tickets are available for this event yet.');
+      });
+
+      // Render featured tiers
+      const tierGrid = document.getElementById('tierGrid');
+      window.renderFeaturedTiers = function () {
+        tierGrid.innerHTML = '';
+        featuredTiers.forEach((tier, i) => {
+          const sold = tier.sold || 0;
+          const remaining = Math.max(tier.quantity - sold, 0);
+          const pct = tier.quantity ? (sold / tier.quantity) * 100 : 0;
+          const card = document.createElement('article');
+          card.className = 'tier-card rounded-0' + (i === 1 ? ' featured' : '');
+          card.innerHTML = `
+            <span class="tier-badge">${tier.name}</span>
+            <h3>${tier.name}</h3>
+            <div class="tier-price">$${tier.price}<span> / ticket</span></div>
+            <ul class="tier-perks">
+              ${(tier.perks || '').split(' · ').map(p => `<li><i class="bi bi-check-circle"></i> ${p}</li>`).join('')}
+            </ul>
+            <div class="tier-stock">${remaining} remaining of ${tier.quantity}</div>
+            <div class="stock-bar"><div class="stock-fill" style="width:${pct}%"></div></div>
+            <button class="btn btn-gradient rounded-0 w-auto" ${remaining <= 0 ? 'disabled' : ''} onclick="window.MsaniiCheckout.open('${featured.id}', '${tier.id}')">Buy Ticket &rarr;</button>
+          `;
+          tierGrid.appendChild(card);
+        });
+      };
+      window.renderFeaturedTiers();
+
+      // Demo reset widget
+      document.getElementById('demoResetBtn').addEventListener('click', function () {
+        if (confirm('Reset all demo data (events, tiers, tickets, ledger) to defaults?')) {
+          msaniiResetDemo();
+          const toast = document.getElementById('demoToast');
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 2000);
+          // refresh featured context
+          location.reload();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

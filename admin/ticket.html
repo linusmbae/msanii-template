@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital E-Ticket | Msanii Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="../assets/styles/style.css">
+</head>
+<body>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-brand">
+        <span class="brand-mark">M</span>
+        <span class="admin-brand-text">MSANII Admin</span>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item" href="index.html"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+        <a class="admin-nav-item active" href="tickets.html"><i class="bi bi-ticket"></i><span>Ticket Tiers</span></a>
+        <a class="admin-nav-item" href="events.html"><i class="bi bi-calendar3"></i><span>Events</span></a>
+        <a class="admin-nav-item" href="payout.html"><i class="bi bi-wallet2"></i><span>Payout &amp; Ledger</span></a>
+        <a class="admin-nav-item" href="attendees.html"><i class="bi bi-people"></i><span>Attendees</span></a>
+        <a class="admin-nav-item" href="gate-scanner.html"><i class="bi bi-camera"></i><span>Gate Scanner</span></a>
+        <div class="admin-nav-divider"></div>
+        <a class="admin-nav-item" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
+        <a class="admin-nav-item" href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a>
+      </nav>
+    </aside>
+    <div class="admin-sidebar-overlay" id="sidebarOverlay"></div>
+    <button class="admin-sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <div class="admin-profile-wrap">
+            <div class="admin-user">
+              <div class="admin-user-avatar">MS</div>
+              <div class="admin-user-info">
+                <div class="name" id="adminUserName">Maya Sol</div>
+                <div class="role">Artist &amp; Account Holder</div>
+              </div>
+            </div>
+            <div class="admin-profile-menu" id="adminProfileMenu">
+              <a class="admin-profile-item" href="profile.html"><i class="bi bi-person"></i> Profile</a>
+              <a class="admin-profile-item" href="#" id="logoutLink"><i class="bi bi-box-arrow-right"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-tab-content">
+        <div class="admin-card rounded-0" style="max-width:600px;margin:0 auto;">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 style="font-weight:700;margin:0;color:var(--msanii-text);">Ticket Pass</h5>
+            <a href="attendees.html" class="btn btn-ghost rounded-0 btn-sm">Back to Attendees</a>
+          </div>
+          <div class="ticket-pass rounded-0" id="ticketPass">
+            <div class="ticket-stub"></div>
+            <div class="ticket-header">
+              <div class="ticket-event">
+                <h2 id="ticketEventTitle">Midnight Garden</h2>
+                <p id="ticketEventMeta">Sat, Mar 15 · 8:00 PM · The Echo Hall, Downtown</p>
+              </div>
+              <div class="ticket-code" id="ticketCode">TKT-00000</div>
+            </div>
+
+            <div class="ticket-body">
+              <div class="ticket-field">
+                <span class="label">Attendee</span>
+                <span class="value" id="ticketAttendee">Guest Name</span>
+              </div>
+              <div class="ticket-field">
+                <span class="label">Tier</span>
+                <span class="value" id="ticketTier">General Admission</span>
+              </div>
+              <div class="ticket-field">
+                <span class="label">Ticket ID</span>
+                <span class="value" id="ticketIdValue">TKT-00000</span>
+              </div>
+              <div class="ticket-field">
+                <span class="label">Status</span>
+                <span class="value badge bg-info" id="ticketStatus" style="display:inline-block;padding:4px 10px;font-size:0.85rem;">Valid</span>
+              </div>
+            </div>
+
+            <div class="ticket-qr" id="ticketQrContainer">
+              <div id="qrcode"></div>
+              <p id="ticketQrLabel">Scan at gate for entry</p>
+            </div>
+
+            <div class="ticket-actions">
+              <button class="btn btn-print rounded-0" onclick="window.print()"><i class="bi bi-printer"></i> Print / Save PDF</button>
+              <a href="gate-scanner.html?id=TKT-00000" class="btn btn-outline-white rounded-0" id="gateTestBtn"><i class="bi bi-qr-code"></i> Test at Gate Scanner</a>
+            </div>
+
+            <p class="ticket-notice">This is a digital pass issued directly by the artist. Present the QR code at the venue entrance for verification. Each ticket can only be scanned once.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="demo-widget" style="bottom: 26px; right: 26px;">
+    <button class="demo-btn" id="demoResetBtn" title="Reset demo data">
+      <i class="bi bi-arrow-clockwise"></i> Reset Demo Data
+    </button>
+    <div class="demo-status">Demo mode · localStorage active</div>
+  </div>
+  <div class="demo-toast" id="demoToast">Demo data reset to defaults.</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/admin-common.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const ticketId = params.get('id');
+      const titleEl = document.getElementById('ticketEventTitle');
+      const metaEl = document.getElementById('ticketEventMeta');
+      const codeEl = document.getElementById('ticketCode');
+      const attendeeEl = document.getElementById('ticketAttendee');
+      const tierEl = document.getElementById('ticketTier');
+      const idValueEl = document.getElementById('ticketIdValue');
+      const statusEl = document.getElementById('ticketStatus');
+      const qrContainer = document.getElementById('qrcode');
+      const qrLabel = document.getElementById('ticketQrLabel');
+      const gateBtn = document.getElementById('gateTestBtn');
+
+      document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());
+
+      function render(ticket) {
+        const ev = msaniiGetEvent(ticket.eventId);
+        const when = msaniiEventWhen(ev);
+        titleEl.textContent = ev.title;
+        metaEl.textContent = when.when + ' · ' + ev.venue;
+        codeEl.textContent = ticket.id;
+        attendeeEl.textContent = ticket.attendeeName;
+        tierEl.textContent = ticket.tierName + ' · $' + ticket.tierPrice;
+        idValueEl.textContent = ticket.id;
+        statusEl.textContent = ticket.status === 'checked_in' ? 'Checked In' : 'Valid — Unused';
+        statusEl.className = ticket.status === 'checked_in' ? 'badge-checked' : 'badge-valid';
+        statusEl.style.display = 'inline-block';
+        qrContainer.innerHTML = '<div id="qrcode"></div>';
+        new QRCode(document.getElementById('qrcode'), {
+          text: ticket.id,
+          width: 260,
+          height: 260,
+          colorDark: '#000000',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+        qrLabel.textContent = ticket.status === 'checked_in' ? 'Already scanned at gate' : 'Scan at gate for entry';
+        gateBtn.href = 'gate-scanner.html?id=' + encodeURIComponent(ticket.id);
+      }
+
+      if (!ticketId) {
+        document.getElementById('ticketPass').innerHTML = '<div class="ticket-not-found text-center p-4"><i class="bi bi-ticket"></i><h5>Ticket Not Found</h5><p class="text-muted">No ticket ID was provided in the link.</p><a href="attendees.html" class="btn btn-gradient">Back to Attendees</a></div>';
+        return;
+      }
+
+      const ticket = msaniiGetTicket(ticketId);
+      if (!ticket) {
+        document.getElementById('ticketPass').innerHTML = '<div class="ticket-not-found text-center p-4"><i class="bi bi-x-circle"></i><h5>Invalid Ticket</h5><p class="text-muted">Ticket <strong>' + ticketId + '</strong> was not found in the system.</p><a href="attendees.html" class="btn btn-gradient">Back to Attendees</a></div>';
+        return;
+      }
+
+      render(ticket);
+    })();
+  </script>
+
+  <nav class="mobile-nav">
+    <a href="index.html"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+    <a href="tickets.html"><i class="bi bi-ticket"></i><span>Tiers</span></a>
+    <a href="events.html"><i class="bi bi-calendar3"></i><span>Events</span></a>
+    <a href="attendees.html"><i class="bi bi-people"></i><span>Attendees</span></a>
+    <a href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a>
+  </nav>
+</body>
+</html>

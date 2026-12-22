@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | Msanii Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+<body>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-brand">
+        <span class="brand-mark">M</span>
+        <span class="admin-brand-text">MSANII Admin</span>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item" href="index.html"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+        <a class="admin-nav-item" href="tickets.html"><i class="bi bi-ticket"></i><span>Ticket Tiers</span></a>
+        <a class="admin-nav-item" href="events.html"><i class="bi bi-calendar3"></i><span>Events</span></a>
+        <a class="admin-nav-item" href="payout.html"><i class="bi bi-wallet2"></i><span>Payout &amp; Ledger</span></a>
+        <a class="admin-nav-item" href="attendees.html"><i class="bi bi-people"></i><span>Attendees</span></a>
+        <a class="admin-nav-item" href="gate-scanner.html"><i class="bi bi-camera"></i><span>Gate Scanner</span></a>
+        <div class="admin-nav-divider"></div>
+        <a class="admin-nav-item active" href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a>
+      </nav>
+    </aside>
+    <div class="admin-sidebar-overlay" id="sidebarOverlay"></div>
+    <button class="admin-sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <h5 class="admin-heading mb-0">Profile</h5>
+        </div>
+        <div class="admin-profile-wrap">
+          <div class="admin-user">
+            <div class="admin-user-avatar">MS</div>
+            <div class="admin-user-info">
+              <div class="name" id="adminUserName">Maya Sol</div>
+              <div class="role">Artist &amp; Account Holder</div>
+            </div>
+          </div>
+          <div class="admin-profile-menu" id="adminProfileMenu">
+            <a class="admin-profile-item" href="profile.html"><i class="bi bi-person"></i> Profile</a>
+            <a class="admin-profile-item" href="#" id="logoutLink"><i class="bi bi-box-arrow-right"></i> Logout</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-tab-content">
+        <div class="admin-card rounded-0">
+          <h5 class="admin-heading mb-4">Artist Profile</h5>
+          <form id="profileForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="pName" placeholder="Artist name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Tagline</label>
+                <input type="text" class="form-control" id="pTagline" placeholder="e.g. Neo-Soul • Live Experience">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Bio</label>
+                <textarea class="form-control" id="pBio" rows="4" placeholder="Tell your story…"></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Instagram</label>
+                <input type="text" class="form-control" id="pInstagram" placeholder="@username">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Twitter</label>
+                <input type="text" class="form-control" id="pTwitter" placeholder="@username">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="pEmail" placeholder="you@email.com" required>
+              </div>
+            </div>
+            <div class="form-footer mt-4">
+              <button type="submit" class="btn btn-gradient" id="pSaveBtn"><i class="bi bi-check2"></i> Save Changes</button>
+              <button type="button" class="btn btn-ghost" id="pResetBtn">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="demo-widget fixed">
+    <button class="demo-btn" id="demoResetBtn" title="Reset demo data">
+      <i class="bi bi-arrow-clockwise"></i> Reset Demo Data
+    </button>
+    <div class="demo-status">Demo mode · localStorage active</div>
+  </div>
+  <div class="demo-toast" id="demoToast">Demo data reset to defaults.</div>
+
+  <nav class="mobile-nav">
+    <a href="index.html"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+    <a href="tickets.html"><i class="bi bi-ticket"></i><span>Tiers</span></a>
+    <a href="events.html"><i class="bi bi-calendar3"></i><span>Events</span></a>
+    <a href="profile.html" class="active"><i class="bi bi-person"></i><span>Profile</span></a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/admin-common.js"></script>
+  <script>
+    (function () {
+      var artist = msaniiGetArtist();
+      document.getElementById('pName').value = artist.name || '';
+      document.getElementById('pTagline').value = artist.tagline || '';
+      document.getElementById('pBio').value = artist.bio || '';
+      document.getElementById('pInstagram').value = artist.instagram || '';
+      document.getElementById('pTwitter').value = artist.twitter || '';
+      document.getElementById('pEmail').value = artist.email || '';
+
+      var pName = document.getElementById('pName');
+      var pTagline = document.getElementById('pTagline');
+      var pBio = document.getElementById('pBio');
+      var pInstagram = document.getElementById('pInstagram');
+      var pTwitter = document.getElementById('pTwitter');
+      var pEmail = document.getElementById('pEmail');
+      var pSaveBtn = document.getElementById('pSaveBtn');
+      var pResetBtn = document.getElementById('pResetBtn');
+
+      pResetBtn.addEventListener('click', function () {
+        pName.value = artist.name || '';
+        pTagline.value = artist.tagline || '';
+        pBio.value = artist.bio || '';
+        pInstagram.value = artist.instagram || '';
+        pTwitter.value = artist.twitter || '';
+        pEmail.value = artist.email || '';
+      });
+
+      document.getElementById('profileForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var origHTML = pSaveBtn.innerHTML;
+        pSaveBtn.disabled = true;
+        pSaveBtn.innerHTML = '<i class="bi bi-arrow-repeat spin"></i> Saving…';
+
+        setTimeout(function () {
+          var updated = {
+            id: artist.id,
+            name: pName.value.trim() || 'Artist',
+            tagline: pTagline.value.trim(),
+            bio: pBio.value.trim(),
+            instagram: pInstagram.value.trim(),
+            twitter: pTwitter.value.trim(),
+            email: pEmail.value.trim()
+          };
+          try {
+            msaniiSaveArtist(updated);
+            var adminUserNameEl = document.getElementById('adminUserName');
+            if (adminUserNameEl) adminUserNameEl.textContent = updated.name;
+            pSaveBtn.disabled = false;
+            pSaveBtn.innerHTML = origHTML;
+            Swal.fire({
+              icon: 'success',
+              title: 'Profile saved',
+              text: 'Your artist profile has been updated successfully.',
+              position: 'top-end',
+              toast: true
+            });
+          } catch (err) {
+            pSaveBtn.disabled = false;
+            pSaveBtn.innerHTML = origHTML;
+            Swal.fire({
+              icon: 'error',
+              title: 'Save failed',
+              text: 'Could not save your profile. Please try again.',
+              position: 'top-end',
+              toast: true,
+              confirmButtonText: 'OK'
+            });
+          }
+        }, 600);
+      });
+    })();
+  </script>
+</body>
+</html>

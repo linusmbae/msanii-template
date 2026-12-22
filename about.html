@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Maya Sol | Msanii</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand brand d-flex align-items-center" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>MSANII</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto nav-links">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="ticket.html">Lookup Ticket</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- About header -->
+  <section class="hero" style="padding-top: 140px; padding-bottom: 80px;">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <span class="hero-badge"><i class="bi bi-person-heart"></i> Meet the Artist</span>
+          <h1 id="aboutArtistName">Maya Sol</h1>
+          <p class="lead" id="aboutTagline">Neo-Soul • Live Experience</p>
+          <p id="aboutBio" class="text-muted-soft">Maya Sol is a genre-blurring neo-soul vocalist and producer whose live shows have become the must-see event of the season. Expect sultry vocals, live instrumentation, and an unforgettable night.</p>
+          <a href="event.html" class="btn btn-gradient rounded-0 px-4 py-3">View Upcoming Events</a>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-visual">
+            <img id="aboutPortrait" src="assets/img/placeholder.svg" alt="Maya Sol">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Details / stats -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-title" style="text-align:left;">The Sound</div>
+          <p class="section-subtitle" style="text-align:left; margin-left:0;">Neo-soul, R&B, and live instrumentation — intimate shows with a big feel. Every performance is curated, and every ticket goes straight to the artist.</p>
+          <div class="vibe-stats" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="stat-card"><span class="value">100%</span><span class="label">Wired Direct to Artist</span></div>
+            <div class="stat-card"><span class="value">QR</span><span class="label">Fast Gate Verification</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="admin-card rounded-0" style="padding:28px;">
+            <h5 style="font-weight:700;margin-bottom:16px;color:var(--msanii-text);">Connect</h5>
+            <p class="text-muted small">Follow the artist and get early access to new events and presale codes.</p>
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2"><i class="bi bi-instagram me-2" style="color:var(--msanii-primary);"></i> <span id="aboutInstagram">@mayasolmusic</span></li>
+              <li class="mb-2"><i class="bi bi-twitter-x me-2" style="color:var(--msanii-primary);"></i> <span id="aboutTwitter">@mayasolmusic</span></li>
+              <li><i class="bi bi-envelope me-2" style="color:var(--msanii-primary);"></i> <span id="aboutEmail">artist@demo.com</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-5 border-top" style="border-color: var(--msanii-border) !important;">
+    <div class="container text-center">
+      <p class="mb-0" style="color: var(--msanii-text-muted); font-size: 0.9rem;">
+        &copy; <span id="year"></span> Maya Sol · Artist-Owned Ticketing &amp; Verification · Demo Prototype
+      </p>
+    </div>
+  </footer>
+
+  <div class="demo-widget">
+    <button class="demo-btn rounded-0" id="demoResetBtn" title="Reset demo data">
+      <i class="bi bi-arrow-clockwise"></i> Reset Demo Data
+    </button>
+    <div class="demo-status">Demo mode · localStorage active</div>
+  </div>
+  <div class="demo-toast" id="demoToast">Demo data reset to defaults.</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script>
+    (function () {
+      const artist = msaniiGetArtist();
+      document.getElementById('aboutArtistName').textContent = artist.name;
+      document.getElementById('aboutTagline').textContent = artist.tagline;
+      document.getElementById('aboutBio').textContent = artist.bio;
+      document.getElementById('aboutInstagram').textContent = artist.instagram;
+      document.getElementById('aboutTwitter').textContent = artist.twitter;
+      document.getElementById('aboutEmail').textContent = artist.email;
+      document.getElementById('aboutPortrait').src = msaniiGetEvent().image || 'assets/img/placeholder.svg';
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      document.getElementById('demoResetBtn').addEventListener('click', function () {
+        if (confirm('Reset all demo data (events, tiers, tickets, ledger) to defaults?')) {
+          msaniiResetDemo();
+          const toast = document.getElementById('demoToast');
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 2000);
+          setTimeout(() => location.reload(), 400);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gate Scanner | Msanii Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+<body>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-brand">
+        <span class="brand-mark">M</span>
+        <span class="admin-brand-text">MSANII Admin</span>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item" href="index.html"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+        <a class="admin-nav-item" href="tickets.html"><i class="bi bi-ticket"></i><span>Ticket Tiers</span></a>
+        <a class="admin-nav-item" href="events.html"><i class="bi bi-calendar3"></i><span>Events</span></a>
+        <a class="admin-nav-item" href="payout.html"><i class="bi bi-wallet2"></i><span>Payout &amp; Ledger</span></a>
+        <a class="admin-nav-item" href="attendees.html"><i class="bi bi-people"></i><span>Attendees</span></a>
+        <a class="admin-nav-item active" href="gate-scanner.html"><i class="bi bi-camera"></i><span>Gate Scanner</span></a>
+        <div class="admin-nav-divider"></div>
+        <a class="admin-nav-item" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
+        <a class="admin-nav-item" href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a>
+      </nav>
+    </aside>
+    <div class="admin-sidebar-overlay" id="sidebarOverlay"></div>
+    <button class="admin-sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left"></div>
+        <div class="admin-profile-wrap">
+          <div class="admin-user">
+            <div class="admin-user-avatar">MS</div>
+            <div class="admin-user-info">
+              <div class="name" id="adminUserName">Maya Sol</div>
+              <div class="role">Artist &amp; Account Holder</div>
+            </div>
+          </div>
+          <div class="admin-profile-menu" id="adminProfileMenu">
+            <a class="admin-profile-item" href="profile.html"><i class="bi bi-person"></i> Profile</a>
+            <a class="admin-profile-item" href="#" id="logoutLink"><i class="bi bi-box-arrow-right"></i> Logout</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-tab-content">
+        <div class="row g-4">
+          <!-- Scanner column -->
+          <div class="col-lg-5">
+            <div class="admin-card rounded-0" style="height:100%;">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="admin-heading">Gate Verification</h5>
+                <span class="badge" id="modeBadge">SCANNER READY</span>
+              </div>
+
+              <div class="text-center mb-4">
+                <div class="position-relative d-inline-block">
+                  <div id="reader" style="width:100%;max-width:400px;margin:0 auto;"></div>
+                  <div class="scanner-overlay" id="scannerOverlay">
+                    <div class="scanner-line"></div>
+                  </div>
+                </div>
+                <p class="text-muted small mt-3">Point camera at the QR code on the attendee's ticket.</p>
+                <button class="btn btn-ghost mt-2" id="stopScanBtn" style="display:none;"><i class="bi bi-camera-fill"></i> Stop Scanner</button>
+                <button class="btn btn-gradient mt-2" id="startScanBtn"><i class="bi bi-camera"></i> Start Scanner</button>
+              </div>
+
+              <div class="manual-scan mt-4">
+                <h6 class="manual-scan-heading">Manual Ticket ID Lookup</h6>
+                <div class="input-group">
+                  <input type="text" class="form-control rounded-0" id="manualTicketId" placeholder="TKT-...">
+                  <button class="btn btn-gradient rounded-0" type="button" id="manualLookupBtn">Go</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ticket details column -->
+          <div class="col-lg-7">
+            <div class="admin-card rounded-0" style="height:100%;">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="admin-heading">Ticket Details</h5>
+              </div>
+              <div id="ticketDetailsEmpty" class="text-center py-5 text-muted">
+                <i class="bi bi-ticket display-4 mb-3 opacity-25"></i>
+                <p>No ticket scanned yet. Scan a QR code or enter a Ticket ID.</p>
+              </div>
+              <div id="ticketDetailsCard" style="display:none;">
+                <div class="ticket-pass rounded-0 compact">
+                  <div class="ticket-header">
+                    <div class="ticket-event">
+                      <h3 id="detEventTitle">—</h3>
+                      <p id="detEventMeta">—</p>
+                    </div>
+                    <div class="ticket-code" id="detTicketCode">TKT-00000</div>
+                  </div>
+                  <div class="ticket-body">
+                    <div class="ticket-field mb-3">
+                      <span class="label">Attendee</span>
+                      <span class="value" id="detAttendee">—</span>
+                    </div>
+                    <div class="ticket-field mb-3">
+                      <span class="label">Tier</span>
+                      <span class="value" id="detTier">—</span>
+                    </div>
+                    <div class="ticket-field mb-3">
+                      <span class="label">Ticket ID</span>
+                      <span class="value" id="detTicketId">—</span>
+                    </div>
+                  </div>
+                  <div class="ticket-actions d-flex gap-2 mt-4">
+                    <button class="btn btn-gradient rounded-0 flex-1" id="btnStatusValid"><i class="bi bi-check-circle"></i> Mark Valid</button>
+                    <button class="btn btn-ghost rounded-0 flex-1" id="btnStatusCheckedIn"><i class="bi bi-door-open"></i> Check In</button>
+                    <button class="btn btn-ghost rounded-0 flex-1" id="btnStatusInvalid"><i class="bi bi-x-circle"></i> Mark Invalid</button>
+                  </div>
+                  <p id="detStatusMsg" class="ticket-notice mt-3"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="demo-widget fixed">
+    <button class="demo-btn" id="demoResetBtn" title="Reset demo data">
+      <i class="bi bi-arrow-clockwise"></i> Reset Demo Data
+    </button>
+    <div class="demo-status">Demo mode · localStorage active</div>
+  </div>
+  <div class="demo-toast" id="demoToast">Demo data reset to defaults.</div>
+
+  <nav class="mobile-nav">
+    <a href="index.html"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+    <a href="tickets.html"><i class="bi bi-ticket"></i><span>Tiers</span></a>
+    <a href="events.html"><i class="bi bi-calendar3"></i><span>Events</span></a>
+    <a href="gate-scanner.html" class="active"><i class="bi bi-camera"></i><span>Scanner</span></a>
+    <a href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/admin-common.js"></script>
+  <script src="assets/js/gate-scanner.js"></script>
+</body>
+</html>

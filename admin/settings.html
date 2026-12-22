@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | Msanii Admin</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+<body>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-brand">
+        <span class="brand-mark">M</span>
+        <span class="admin-brand-text">MSANII Admin</span>
+      </div>
+      <nav class="admin-nav">
+        <a class="admin-nav-item" href="index.html"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+        <a class="admin-nav-item" href="tickets.html"><i class="bi bi-ticket"></i><span>Ticket Tiers</span></a>
+        <a class="admin-nav-item" href="events.html"><i class="bi bi-calendar3"></i><span>Events</span></a>
+        <a class="admin-nav-item" href="payout.html"><i class="bi bi-wallet2"></i><span>Payout &amp; Ledger</span></a>
+        <a class="admin-nav-item" href="attendees.html"><i class="bi bi-people"></i><span>Attendees</span></a>
+        <a class="admin-nav-item" href="gate-scanner.html"><i class="bi bi-camera"></i><span>Gate Scanner</span></a>
+        <div class="admin-nav-divider"></div>
+        <a class="admin-nav-item active" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
+        <a class="admin-nav-item" href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a>
+      </nav>
+    </aside>
+    <div class="admin-sidebar-overlay" id="sidebarOverlay"></div>
+    <button class="admin-sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar"><i class="bi bi-list"></i></button>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left"></div>
+        <div class="admin-profile-wrap">
+          <div class="admin-user">
+            <div class="admin-user-avatar">MS</div>
+            <div class="admin-user-info">
+              <div class="name" id="adminUserName">Maya Sol</div>
+              <div class="role">Artist &amp; Account Holder</div>
+            </div>
+          </div>
+          <div class="admin-profile-menu" id="adminProfileMenu">
+            <a class="admin-profile-item" href="profile.html"><i class="bi bi-person"></i> Profile</a>
+            <a class="admin-profile-item" href="#" id="logoutLink"><i class="bi bi-box-arrow-right"></i> Logout</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-tab-content">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="admin-card rounded-0">
+              <h5 class="admin-heading mb-4">Demo Controls</h5>
+              <p class="text-muted small">Reset all demo data (events, tiers, tickets, ledger) to the seeded defaults at any time during the client pitch.</p>
+              <button class="btn btn-danger" id="demoResetSettings">Reset All Demo Data</button>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="admin-card rounded-0">
+              <h5 class="admin-heading mb-4">Session &amp; Storage</h5>
+              <p class="text-muted small mb-2"><i class="bi bi-shield-lock"></i> Authentication is stored in sessionStorage and lasts until the tab is closed.</p>
+              <p class="text-muted small mb-0"><i class="bi bi-database"></i> Tickets, tiers, and payout settings persist in localStorage so data survives refreshes and tab switches.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="demo-widget fixed">
+    <button class="demo-btn" id="demoResetBtn" title="Reset demo data">
+      <i class="bi bi-arrow-clockwise"></i> Reset Demo Data
+    </button>
+    <div class="demo-status">Demo mode · localStorage active</div>
+  </div>
+  <div class="demo-toast" id="demoToast">Demo data reset to defaults.</div>
+
+  <nav class="mobile-nav">
+    <a href="index.html"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+    <a href="tickets.html"><i class="bi bi-ticket"></i><span>Tiers</span></a>
+    <a href="events.html"><i class="bi bi-calendar3"></i><span>Events</span></a>
+    <a href="settings.html" class="active"><i class="bi bi-gear"></i><span>Settings</span></a>
+    <a href="profile.html"><i class="bi bi-person"></i><span>Profile</span></a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/admin-common.js"></script>
+</body>
+</html>
