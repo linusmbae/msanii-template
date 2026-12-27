@@ -1,10 +1,6 @@
-/* Dashboard - KPIs, charts, recent transactions, DataTables (API-driven) */
+/* Dashboard - KPIs and charts (API-driven) */
 (function () {
   function fmtMoney(n) { return '$' + Number(n || 0).toFixed(2); }
-  function fmtDate(iso) {
-    if (!iso) return '—';
-    return new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  }
 
   function renderKPIs() {
     var kpiRow = document.getElementById('kpiRow');
@@ -59,8 +55,8 @@
           datasets: [{
             label: 'Revenue ($)',
             data: revData,
-            backgroundColor: 'rgba(37, 99, 235, 0.7)',
-            borderColor: 'rgba(37, 99, 235, 1)',
+            backgroundColor: 'rgba(234, 0, 50, 0.7)',
+            borderColor: 'rgba(234, 0, 50, 1)',
             borderWidth: 1,
             borderRadius: 0
           }]
@@ -90,7 +86,7 @@
           labels: ['Valid', 'Checked In', 'Invalid'],
           datasets: [{
             data: [valid, checkedIn, invalid],
-            backgroundColor: ['rgba(37, 99, 235, 0.8)', 'rgba(16, 185, 129, 0.8)', 'rgba(239, 68, 68, 0.8)'],
+            backgroundColor: ['rgba(234, 0, 50, 0.8)', 'rgba(16, 185, 129, 0.8)', 'rgba(239, 68, 68, 0.8)'],
             borderWidth: 0
           }]
         },
@@ -107,68 +103,12 @@
     }
   }
 
-  var dt = null;
-
-  function renderRecent() {
-    var tbody = document.querySelector('#recentTable tbody');
-    if (!tbody) return;
-    var ledger = msaniiGetLedger().slice(0, 10);
-    var rows = ledger.map(function (tx) {
-      return [
-        '<code>' + tx.ticketId + '</code>',
-        tx.eventTitle || tx.eventId,
-        tx.attendeeName,
-        tx.tier,
-        fmtMoney(tx.amount),
-        '<span class="badge badge-valid">' + tx.status + '</span>',
-        fmtDate(tx.date)
-      ];
-    });
-
-    if (dt) {
-      dt.clear();
-      if (!ledger.length) {
-        return;
-      }
-      dt.rows.add(rows).draw();
-      if (dt) dt.columns.adjust().draw(false);
-      return;
-    }
-
-    // Fallback (no DataTables): plain rows
-    tbody.innerHTML = '';
-    if (!ledger.length) {
-      tbody.innerHTML = '<tr><td colspan="7" class="text-muted text-center py-4">No transactions yet.</td></tr>';
-      return;
-    }
-    tbody.innerHTML = rows.map(function (r) {
-      return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
-    }).join('');
-  }
-
   function renderAll() {
     renderKPIs();
     renderCharts();
-    renderRecent();
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    // Create DataTable first (on empty tbody) so renderRecent() never
-    // manipulates innerHTML while a live DataTable is attached.
-    if (window.jQuery && jQuery.fn && jQuery.fn.DataTable) {
-      dt = jQuery('#recentTable').DataTable({
-        pageLength: 10,
-        searching: true,
-        paging: true,
-        ordering: true,
-        columnDefs: [{ orderable: false, targets: -1 }],
-        language: { search: "Filter: ", searchPlaceholder: "Search transactions…" },
-        dom: "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>>" +
-             "<'row'<'col-sm-12'tr>>" +
-             "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>"
-      });
-    }
-
     renderAll();
 
     // Demo reset: re-render via API (no destroy/recreate to avoid desync)
@@ -178,7 +118,6 @@
         setTimeout(function () {
           renderKPIs();
           renderCharts();
-          renderRecent();
         }, 60);
       });
     }

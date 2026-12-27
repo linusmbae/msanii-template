@@ -11,8 +11,10 @@
   --msanii-surface-2: #f4f7fb;
   --msanii-border: #e2e8f0;
   --msanii-border-soft: #eef2f7;
-  --msanii-primary: #2563eb;
-  --msanii-primary-dark: #1d4ed8;
+  --msanii-primary: #ea0032;
+  --msanii-primary-dark: #b70027;
+  --msanii-accent: #f58220;
+  --msanii-dark: #101018;
   --msanii-text: #1f2937;
   --msanii-text-muted: #64748b;
   --msanii-text-dim: #94a3b8;
@@ -845,8 +847,9 @@ table.admin-table tbody tr:hover td { background: #f9fafb; }
 .btn-delete { color: var(--msanii-danger); background: transparent; border: 1px solid #fecaca; }
 .btn-delete:hover { background: var(--msanii-danger); color: #fff; border-color: var(--msanii-danger); }
 
-.btn-toggle { color: var(--msanii-primary); background: transparent; border: 1px solid #bfdbfe; }
-.btn-toggle:hover { background: var(--msanii-primary); color: #fff; border-color: var(--msanii-primary); }
+.btn-toggle { color: #6b7280; background: transparent; border: 1px solid #d1d5db; }
+.btn-toggle:hover { background: #f3f4f6; color: #4b5563; border-color: #9ca3af; }
+.action-td { white-space: nowrap; }
 
 .progress-wrap { height: 8px; background: var(--msanii-border); border-radius: 4px; overflow: hidden; width: 100%; }
 .progress-bar {
@@ -996,11 +999,13 @@ table.admin-table tbody tr:hover td { background: #f9fafb; }
   .admin-user-info { display: none; }
   .admin-profile-menu {
     display: none;
-    position: fixed;
-    top: 64px;
-    /* left: 0; */
+    position: absolute;
+    top: calc(100% + 6px);
+    left: auto;
     right: 0;
-    width: fit-content;
+    min-width: 200px;
+    max-width: calc(100vw - 24px);
+    width: auto;
     border-radius: 0;
     border-left: none;
     border-right: none;
@@ -1113,3 +1118,13 @@ table.dataTable tbody tr:hover {
 table.dataTable thead th, table.dataTable tbody td, table.dataTable.no-footer { border-radius: 0 !important; }
 .dataTables_wrapper .dataTables_paginate .paginate_button { border-radius: 0 !important; margin-left: -1px !important; }
 .dataTables_wrapper .dataTables_paginate .paginate_button.current { border-radius: 0 !important; }
+
+.ledger-loader {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.85);
+  z-index: 10;
+  border-radius: 12px;
+}
+.ledger-loader .spinner-border { width: 2.5rem; height: 2.5rem; }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital E-Ticket | Msanii Admin</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <title>Digital E-Ticket | PRINCE INDAH</title>
+  <link rel="icon" type="image/png" href="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" sizes="32x32">  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="stylesheet" href="../assets/styles/style.css">
@@ -14,8 +14,8 @@
   <div class="admin-shell">
     <aside class="admin-sidebar" id="adminSidebar">
       <div class="admin-brand">
-        <span class="brand-mark">M</span>
-        <span class="admin-brand-text">MSANII Admin</span>
+        <img src="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" alt="Prince Indah" class="brand-mark-img" style="height:36px;width:36px;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:50%;background:#fff;border:1px solid #b91c1c;padding:2px;">
+        <span class="admin-brand-text">PRINCE INDAH</span>
       </div>
       <nav class="admin-nav">
         <a class="admin-nav-item" href="index.html"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
@@ -37,9 +37,9 @@
         <div class="admin-topbar-left">
           <div class="admin-profile-wrap">
             <div class="admin-user">
-              <div class="admin-user-avatar">MS</div>
+              <div class="admin-user-avatar" style="display:inline-block;"><img src="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" alt="Prince Indah" style="height:36px;width:36px;object-fit:cover;border-radius:50%;background:#fff;border:1px solid #b91c1c;padding:2px;"></div>
               <div class="admin-user-info">
-                <div class="name" id="adminUserName">Maya Sol</div>
+                <div class="name" id="adminUserName">Prince Indah</div>
                 <div class="role">Artist &amp; Account Holder</div>
               </div>
             </div>
@@ -61,7 +61,7 @@
             <div class="ticket-stub"></div>
             <div class="ticket-header">
               <div class="ticket-event">
-                <h2 id="ticketEventTitle">Midnight Garden</h2>
+                <h2 id="ticketEventTitle">Malaika Musicals</h2>
                 <p id="ticketEventMeta">Sat, Mar 15 · 8:00 PM · The Echo Hall, Downtown</p>
               </div>
               <div class="ticket-code" id="ticketCode">TKT-00000</div>
@@ -87,7 +87,7 @@
             </div>
 
             <div class="ticket-qr" id="ticketQrContainer">
-              <div id="qrcode"></div>
+              <div id="qrCodeSlot"></div>
               <p id="ticketQrLabel">Scan at gate for entry</p>
             </div>
 
@@ -126,7 +126,7 @@
       const tierEl = document.getElementById('ticketTier');
       const idValueEl = document.getElementById('ticketIdValue');
       const statusEl = document.getElementById('ticketStatus');
-      const qrContainer = document.getElementById('qrcode');
+      const qrContainer = document.getElementById('qrCodeSlot');
       const qrLabel = document.getElementById('ticketQrLabel');
       const gateBtn = document.getElementById('gateTestBtn');
 
@@ -144,8 +144,8 @@
         statusEl.textContent = ticket.status === 'checked_in' ? 'Checked In' : 'Valid — Unused';
         statusEl.className = ticket.status === 'checked_in' ? 'badge-checked' : 'badge-valid';
         statusEl.style.display = 'inline-block';
-        qrContainer.innerHTML = '<div id="qrcode"></div>';
-        new QRCode(document.getElementById('qrcode'), {
+        qrContainer.innerHTML = '';
+        new QRCode(qrContainer, {
           text: ticket.id,
           width: 260,
           height: 260,
@@ -181,3 +181,16 @@
   </nav>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+

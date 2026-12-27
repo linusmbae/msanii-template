@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Events — Maya Sol | Msanii</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <title>Events — Prince Indah | Msanii</title>
+  <link rel="icon" type="image/png" href="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" sizes="32x32">  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="assets/styles/style.css">
+  <style>
+    .event-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); transition: all .2s; }
+    .event-card { transition: all .2s; }
+  </style>
 </head>
 <body>
 
@@ -14,31 +18,27 @@
   <nav class="navbar navbar-expand-lg fixed-top">
     <div class="container">
       <a class="navbar-brand brand d-flex align-items-center" href="index.html">
-        <span class="brand-mark">M</span>
-        <span>MSANII</span>
+        <img src="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" alt="Prince Indah" class="brand-mark-img" style="height:36px;width:36px;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:50%;background:#fff;border:1px solid #b91c1c;padding:2px;">
+        <span>PRINCE INDAH</span>
       </a>
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto nav-links">
+                        <ul class="navbar-nav ms-auto nav-links">
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
           <li class="nav-item"><a class="nav-link active" href="event.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="tour-dates.html">Tour Dates</a></li>
+          <li class="nav-item"><a class="nav-link" href="bookings.html">Bookings</a></li>
           <li class="nav-item"><a class="nav-link" href="ticket.html">Lookup Ticket</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <section class="hero" style="padding-top: 140px; padding-bottom: 60px;">
-    <div class="container">
-      <div class="text-center">
-        <div class="section-title">Upcoming Events</div>
-        <p class="section-subtitle">Browse all events and choose your ticket. Every dollar wires directly to the artist.</p>
-      </div>
-    </div>
-  </section>
+  <section class="section" style="padding-top: 120px; padding-bottom: 20px;"><div class="container"><nav aria-label="breadcrumb"><ol class="breadcrumb mb-0"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">event</li></ol></nav></div></section>
 
   <section class="section" style="padding-top: 20px;">
     <div class="container">
@@ -48,21 +48,79 @@
     </div>
   </section>
 
-  <footer class="py-5 border-top" style="border-color: var(--msanii-border) !important;">
-    <div class="container text-center">
-      <p class="mb-0" style="color: var(--msanii-text-muted); font-size: 0.9rem;">
-        &copy; <span id="year"></span> Maya Sol · Artist-Owned Ticketing &amp; Verification · Demo Prototype
-      </p>
+  <footer class="site-footer-dark">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <img src="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" alt="Prince Indah" style="height:36px;width:36px;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:50%;background:#fff;border:1px solid #b91c1c;padding:2px;">
+            <span class="footer-brand-text">PRINCE INDAH</span>
+          </div>
+          <p class="small mb-0">Artist-owned ticketing &amp; QR verification for <strong>Prince Indah</strong> — Ohangla &amp; Afro-Rhumba. Buy direct, scan at the gate.</p>
+        </div>
+        <div class="col-md-2">
+          <h6 class="footer-heading">Explore</h6>
+          <ul class="list-unstyled small footer-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="tour-dates.html">Tour Dates</a></li>
+            <li><a href="event.html">Events</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="footer-heading">Contact &amp; Booking</h6>
+          <ul class="list-unstyled small footer-nav">
+            <li><i class="bi bi-telephone-fill me-2"></i><a href="tel:+254727779069">+254 727 779 069</a></li>
+            <li><i class="bi bi-whatsapp me-2"></i><a href="https://wa.me/254727779069?text=Hello%20Prince%20Indah%2C%20I%27d%20like%20to%20book%20a%20show." target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><i class="bi bi-envelope-fill me-2"></i><a href="mailto:bookings@prince-indah.live">bookings@prince-indah.live</a></li>
+            <li><i class="bi bi-geo-alt-fill me-2"></i>Nairobi, Kenya</li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="footer-heading">Follow Us</h6>
+          <ul class="list-unstyled small footer-nav">
+            <li><a href="https://www.facebook.com/JanabiRuoth" target="_blank" rel="noopener"><i class="bi bi-facebook me-2"></i>Facebook</a></li>
+            <li><a href="https://www.instagram.com/princeindah" target="_blank" rel="noopener"><i class="bi bi-instagram me-2"></i>Instagram</a></li>
+            <li><a href="https://tiktok.com/@prince_indah" target="_blank" rel="noopener"><i class="bi bi-tiktok me-2"></i>TikTok</a></li>
+            <li><a href="https://www.youtube.com/@princeindah" target="_blank" rel="noopener"><i class="bi bi-youtube me-2"></i>YouTube</a></li>
+            <li><a href="https://x.com/princeindah" target="_blank" rel="noopener"><i class="bi bi-twitter-x me-2"></i>X / Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <p class="small mb-0">&copy; <span id="year"></span> Prince Indah. All rights reserved.</p>
+        <p class="small mb-0"><a href="terms.html" class="text-white-50">Terms</a> · <a href="privacy.html" class="text-white-50">Privacy</a> · <a href="contact.html" class="text-white-50">Contact</a></p>
+      </div>
     </div>
   </footer>
 
-  <div class="demo-widget">
-    <button class="demo-btn rounded-0" id="demoResetBtn" title="Reset demo data">
-      <i class="bi bi-arrow-clockwise"></i> Reset Demo Data
-    </button>
-    <div class="demo-status">Demo mode · localStorage active</div>
+  <div class="fab-container" id="fabContainer">
+    <div class="fab-menu" id="fabMenu">
+      <a href="tel:+254727779069" class="fab fab-call" aria-label="Call"><i class="bi bi-telephone-fill"></i></a>
+      <a href="https://wa.me/254727779069?text=Hello%20Prince%20Indah%2C%20I%27d%20like%20to%20book%20a%20show." target="_blank" rel="noopener" class="fab fab-whatsapp" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+    </div>
+    <button type="button" class="fab fab-main" id="fabMain" aria-label="Contact"><i class="bi bi-chat-dots-fill"></i></button>
   </div>
-  <div class="demo-toast" id="demoToast">Demo data reset to defaults.</div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    (function () {
+      var c = document.getElementById('fabContainer');
+      var m = document.getElementById('fabMain');
+      if (!c || !m) return;
+      m.addEventListener('click', function () {
+        var open = !c.classList.contains('open');
+        c.classList.toggle('open', open);
+        m.classList.toggle('open-icon', open);
+      });
+      document.addEventListener('click', function (e) {
+        if (!c.contains(e.target)) { c.classList.remove('open'); m.classList.remove('open-icon'); }
+      });
+    })();
+  </script>
+
 
   <!-- Checkout Modal (shared) -->
   <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
@@ -75,7 +133,7 @@
         <div class="modal-body">
           <div class="trust-badge">
             <i class="bi bi-shield-check-lg"></i>
-            <span>Direct Artist Checkout — 100% of funds wire directly to <strong id="checkoutArtistName">Maya Sol</strong>'s connected payout account.</span>
+            <span>Direct Artist Checkout — 100% of funds wire directly to <strong id="checkoutArtistName">Prince Indah</strong>'s connected payout account.</span>
           </div>
           <form id="checkoutForm">
             <div class="row g-3">
@@ -89,7 +147,7 @@
               </div>
               <div class="col-12">
                 <label class="form-label">Phone Number</label>
-                <input type="tel" class="form-control rounded-0" name="phone" placeholder="+1 (555) 000-0000" required>
+                <input type="tel" class="form-control rounded-0" name="phone" placeholder="+254 727 779 069" required>
               </div>
               <div class="col-md-6">
                 <label class="form-label">Ticket Tier</label>
@@ -140,7 +198,11 @@
       const grid = document.getElementById('eventsGrid');
 
       function renderEvents() {
-        const events = msaniiGetEvents();
+        const events = msaniiGetEvents().filter((ev) => {
+          if (!ev || !ev.date) return true;
+          const d = new Date(ev.date + 'T' + (ev.startTime || '23:59') + ':00');
+          return d.getTime() > Date.now();
+        });
         grid.innerHTML = '';
         if (events.length === 0) {
           grid.innerHTML = '<div class="col-12 text-center text-muted py-5">No events yet. Check back soon.</div>';
@@ -152,46 +214,48 @@
           const card = document.createElement('div');
           card.className = 'col-lg-4';
           card.innerHTML = `
-            <div class="admin-card rounded-0" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
+            <a href="event-detail.html?id=${ev.id}" class="text-decoration-none">
+            <div class="admin-card rounded-0 event-card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
               <img src="${ev.image || 'assets/img/placeholder.svg'}" alt="${ev.title}" style="width:100%;height:220px;object-fit:cover;">
               <div style="padding:20px;display:flex;flex-direction:column;flex:1;">
                 <h5 style="font-weight:700;margin-bottom:8px;color:var(--msanii-text);">${ev.title}</h5>
                 <div class="mb-1"><i class="bi bi-calendar-event me-2" style="color:var(--msanii-primary);"></i>${when.dateStr} · ${when.timeStr}</div>
                 <div class="mb-2"><i class="bi bi-geo-alt me-2" style="color:var(--msanii-primary);"></i>${ev.venue}</div>
-                <p class="text-muted small flex-grow-1">${ev.description}</p>
-                <div class="small text-muted mb-3">Capacity: ${ev.totalCapacity} · Doors: ${ev.doors || '—'}</div>
-                <div style="border-top:1px solid var(--msanii-border);padding-top:14px;">
-                  <div style="font-weight:700;font-size:0.9rem;margin-bottom:10px;color:var(--msanii-text);">Ticket Tiers</div>
-                  ${tiers.length ? tiers.map(t => {
-                    const remaining = Math.max(t.quantity - (t.sold || 0), 0);
-                    return `<div class="d-flex justify-content-between align-items-center mb-2">
-                      <div>
-                        <div style="font-weight:600;">${t.name}</div>
-                        <div class="text-muted small">$${t.price} · ${remaining} left</div>
-                      </div>
-                      <button class="btn btn-gradient rounded-0 btn-sm" ${remaining <= 0 ? 'disabled' : ''} onclick="window.MsaniiCheckout.open('${ev.id}', '${t.id}')">Buy</button>
-                    </div>`;
-                  }).join('') : '<div class="text-muted small">No tickets available for this event.</div>'}
-                </div>
               </div>
             </div>
+            </a>
           `;
+          grid.appendChild(card);
           grid.appendChild(card);
         });
       }
 
       renderEvents();
 
-      document.getElementById('demoResetBtn').addEventListener('click', function () {
-        if (confirm('Reset all demo data (events, tiers, tickets, ledger) to defaults?')) {
-          msaniiResetDemo();
-          const toast = document.getElementById('demoToast');
-          toast.classList.add('show');
-          setTimeout(() => toast.classList.remove('show'), 2000);
-          setTimeout(renderEvents, 400);
-        }
+      // Payment option visual toggle
+      const paymentOptions = document.querySelectorAll('.payment-option input[name="paymentMethod"]');
+      paymentOptions.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          document.querySelectorAll('.payment-option').forEach(function (opt) { opt.classList.remove('active'); });
+          radio.closest('.payment-option').classList.add('active');
+        });
       });
+
     })();
   </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

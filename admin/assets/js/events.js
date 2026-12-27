@@ -96,14 +96,18 @@
       var when = msaniiEventWhen(ev);
       var tiers = msaniiGetTiers(ev.id);
       var sold = tiers.reduce(function (s, t) { return s + (t.sold || 0); }, 0);
+      var eventDate = new Date(ev.date + 'T' + (ev.startTime || '23:59') + ':00');
+      var status = eventDate.getTime() > Date.now() ? 'Active' : 'Expired';
+      var statusClass = status === 'Active' ? 'text-success' : 'text-muted';
       return [
         '<div class="d-flex align-items-center gap-2">' +
-          '<img src="' + ((ev.image && ev.image.indexOf('data:') !== 0) ? ev.image : placeholder) + '" alt="" style="width:48px;height:48px;object-fit:cover;flex:0 0 48px;">' +
+          '<img src="' + (ev.image ? ev.image : placeholder) + '" alt="" style="width:48px;height:48px;object-fit:cover;flex:0 0 48px;">' +
           '<div><div class="admin-heading">' + ev.title + '</div><div class="text-muted small">' + ev.id + '</div></div>' +
         '</div>',
         when.when,
         '<div>' + (ev.venue || '—') + '</div>' + (ev.venueAddress ? '<div class="text-muted small">' + ev.venueAddress + '</div>' : ''),
         String(ev.totalCapacity || 0),
+        '<span class="' + statusClass + '">' + status + '</span>',
         tiers.length + ' tier(s) · ' + sold + ' sold',
         '<button class="btn btn-sm btn-toggle edit-event" data-id="' + ev.id + '"><i class="bi bi-pencil"></i></button> ' +
         '<button class="btn btn-sm btn-delete delete-event" data-id="' + ev.id + '"><i class="bi bi-trash"></i></button>'
@@ -122,11 +126,11 @@
 
     eventsTable.querySelector('tbody').innerHTML = '';
     if (!events.length) {
-      eventsTable.querySelector('tbody').innerHTML = '<tr><td colspan="6" class="text-muted text-center py-4">No events yet. Add your first event.</td></tr>';
+      eventsTable.querySelector('tbody').innerHTML = '<tr><td colspan="7" class="text-muted text-center py-4">No events yet. Add your first event.</td></tr>';
       return;
     }
     eventsTable.querySelector('tbody').innerHTML = rows.map(function (r) {
-      return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
+      return '<tr>' + r.map(function (c, i) { return i === 5 ? '<td style="white-space: nowrap">' + c + '</td>' : '<td>' + c + '</td>'; }).join('') + '</tr>';
     }).join('');
   }
 
@@ -202,16 +206,16 @@
 
   if (window.jQuery && jQuery.fn && jQuery.fn.DataTable) {
     jQuery(document).ready(function () {
-      renderEvents();
       dt = jQuery('#eventsTable').DataTable({
         pageLength: 10,
         searching: true,
         paging: true,
         ordering: true,
-        columnDefs: [{ orderable: false, targets: 5 }],
+        columnDefs: [{ orderable: false, targets: 6, className: 'action-td' }],
         language: { search: "Filter: ", searchPlaceholder: "Search events…" },
         dom: "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>><'row'<'col-sm-12'tr>><'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>"
       });
+      renderEvents();
     });
   } else {
     renderEvents();

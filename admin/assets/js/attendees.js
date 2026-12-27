@@ -60,7 +60,7 @@
       return;
     }
     tbody.innerHTML = rows.map(function (r) {
-      return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
+      return '<tr>' + r.map(function (c, i) { return i === 6 ? '<td style="white-space: nowrap">' + c + '</td>' : '<td>' + c + '</td>'; }).join('') + '</tr>';
     }).join('');
   }
 
@@ -171,19 +171,17 @@
 
   if (window.jQuery && jQuery.fn && jQuery.fn.DataTable) {
     jQuery(document).ready(function () {
-      renderAttendees();
       dt = jQuery('#attendeesTable').DataTable({
         pageLength: 10,
         searching: true,
         paging: true,
         ordering: true,
-        columnDefs: [{ orderable: false, targets: 6 }],
+        columnDefs: [{ orderable: false, targets: 6, className: 'action-td' }],
         language: { search: "Filter: ", searchPlaceholder: "Search attendees…" },
         dom: "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>><'row'<'col-sm-12'tr>><'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>"
       });
-      if (adminSearch) {
-        adminSearch.addEventListener('input', function () { dt.search(this.value).draw(); });
-      }
+      renderAttendees();
+      if (adminSearch) adminSearch.addEventListener('input', function () { renderAttendees(); });
     });
   } else {
     if (adminSearch) adminSearch.addEventListener('input', renderAttendees);

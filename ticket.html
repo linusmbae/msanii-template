@@ -3,46 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital E-Ticket | Maya Sol — Msanii</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <title>Digital E-Ticket | Prince Indah — Msanii</title>
+  <link rel="icon" type="image/png" href="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" sizes="32x32">  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="stylesheet" href="assets/styles/style.css">
+  <style>
+    @page { margin: 0; size: letter portrait; }
+    @media print {
+      body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; margin: 0; padding: 0; background: #fff !important; overflow: visible; }
+      .navbar, footer, .fab-container, #lookupSection, .ticket-actions, .ticket-notice, .ticket-qr p { display: none !important; }
+      #ticketPrintSection { padding: 0 !important; margin: 0 !important; }
+      .section { padding: 0 !important; margin: 0 !important; }
+      .container { max-width: 100% !important; padding: 0 !important; width: 100vw; }
+      .ticket-pass { display: block !important; width: 75%; max-width: 75%; margin: 0 auto; height: auto; padding: 8px; border-radius: 0 !important; box-shadow: none !important; border: none !important; background: #fff !important; overflow: visible !important; page-break-inside: avoid; page-break-after: avoid; }
+      .ticket-body { font-size: 0.82rem; line-height: 1.3; }
+      .ticket-field { margin-bottom: 4px !important; padding: 3px 0 !important; border-bottom: 1px solid #e2e8f0 !important; }
+      .ticket-header { margin-bottom: 8px !important; padding-bottom: 4px !important; border-bottom: 2px solid #b91c1c !important; }
+      .ticket-header h2 { font-size: 1.1rem; margin: 0 !important; }
+      .ticket-header p { font-size: 0.75rem; margin: 0 !important; }
+      .ticket-qr img { width: 130px !important; height: 130px !important; }
+      .ticket-qr { margin-top: 8px !important; text-align: center; }
+      .ticket-code { font-size: 1rem; margin-top: 6px; text-align: center; }
+      .ticket-field .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: #666; display: block; }
+      .ticket-field .value { font-size: 0.85rem; font-weight: 600; display: block; }
+      p { font-size: 0.8rem; margin-bottom: 3px; }
+      .ticket-stub { display: none; }
+    }
+  </style>
 </head>
-<body class="ticket-page">
+<body>
 
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg fixed-top">
     <div class="container">
       <a class="navbar-brand brand d-flex align-items-center" href="index.html">
-        <span class="brand-mark">M</span>
-        <span>MSANII</span>
+        <img src="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" alt="Prince Indah" class="brand-mark-img" style="height:36px;width:36px;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:50%;background:#fff;border:1px solid #b91c1c;padding:2px;">
+        <span>PRINCE INDAH</span>
       </a>
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto nav-links">
+                        <ul class="navbar-nav ms-auto nav-links">
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
           <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="tour-dates.html">Tour Dates</a></li>
+          <li class="nav-item"><a class="nav-link" href="bookings.html">Bookings</a></li>
           <li class="nav-item"><a class="nav-link active" href="ticket.html">Lookup Ticket</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <section class="section" style="padding-top: 140px; padding-bottom: 80px;">
+  <section class="section" style="padding-top: 140px; padding-bottom: 80px;" id="ticketPrintSection">
     <div class="container">
       <div class="row justify-content-center">
-        <div class="col-lg-6">
+        <div class="col-lg-6" id="ticketColumn">
 
           <!-- Ticket pass when a ticket id is provided -->
           <div class="ticket-pass rounded-0" id="ticketPass">
             <div class="ticket-stub"></div>
             <div class="ticket-header">
               <div class="ticket-event">
-                <h2 id="ticketEventTitle">Midnight Garden</h2>
+                <h2 id="ticketEventTitle">Malaika Musicals</h2>
                 <p id="ticketEventMeta">Sat, Mar 15 · 8:00 PM · The Echo Hall, Downtown</p>
               </div>
               <div class="ticket-code" id="ticketCode">TKT-00000</div>
@@ -96,7 +122,7 @@
             </div>
 
             <div class="ticket-qr" id="ticketQrContainer">
-              <div id="qrcode"></div>
+              <div id="qrCodeSlot"></div>
               <p id="ticketQrLabel">Scan at gate for entry</p>
             </div>
 
@@ -115,7 +141,7 @@
               <form id="lookupForm">
                 <div class="input-group mb-3">
                   <span class="input-group-text"><i class="bi bi-telephone"></i></span>
-                  <input type="tel" class="form-control rounded-0" id="lookupPhone" placeholder="+1 (555) 000-0000" required>
+                  <input type="tel" class="form-control rounded-0" id="lookupPhone" placeholder="+254 727 779 069" required>
                 </div>
                 <button type="submit" class="btn btn-gradient rounded-0 w-100">Find My Tickets</button>
               </form>
@@ -128,21 +154,79 @@
     </div>
   </section>
 
-  <footer class="py-5 border-top" style="border-color: var(--msanii-border) !important;">
-    <div class="container text-center">
-      <p class="mb-0" style="color: var(--msanii-text-muted); font-size: 0.9rem;">
-        &copy; <span id="year"></span> Maya Sol · Artist-Owned Ticketing &amp; Verification · Demo Prototype
-      </p>
+  <footer class="site-footer-dark">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <img src="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" alt="Prince Indah" style="height:36px;width:36px;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:50%;background:#fff;border:1px solid #b91c1c;padding:2px;">
+            <span class="footer-brand-text">PRINCE INDAH</span>
+          </div>
+          <p class="small mb-0">Artist-owned ticketing &amp; QR verification for <strong>Prince Indah</strong> — Ohangla &amp; Afro-Rhumba. Buy direct, scan at the gate.</p>
+        </div>
+        <div class="col-md-2">
+          <h6 class="footer-heading">Explore</h6>
+          <ul class="list-unstyled small footer-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="tour-dates.html">Tour Dates</a></li>
+            <li><a href="event.html">Events</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="footer-heading">Contact &amp; Booking</h6>
+          <ul class="list-unstyled small footer-nav">
+            <li><i class="bi bi-telephone-fill me-2"></i><a href="tel:+254727779069">+254 727 779 069</a></li>
+            <li><i class="bi bi-whatsapp me-2"></i><a href="https://wa.me/254727779069?text=Hello%20Prince%20Indah%2C%20I%27d%20like%20to%20book%20a%20show." target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><i class="bi bi-envelope-fill me-2"></i><a href="mailto:bookings@prince-indah.live">bookings@prince-indah.live</a></li>
+            <li><i class="bi bi-geo-alt-fill me-2"></i>Nairobi, Kenya</li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="footer-heading">Follow Us</h6>
+          <ul class="list-unstyled small footer-nav">
+            <li><a href="https://www.facebook.com/JanabiRuoth" target="_blank" rel="noopener"><i class="bi bi-facebook me-2"></i>Facebook</a></li>
+            <li><a href="https://www.instagram.com/princeindah" target="_blank" rel="noopener"><i class="bi bi-instagram me-2"></i>Instagram</a></li>
+            <li><a href="https://tiktok.com/@prince_indah" target="_blank" rel="noopener"><i class="bi bi-tiktok me-2"></i>TikTok</a></li>
+            <li><a href="https://www.youtube.com/@princeindah" target="_blank" rel="noopener"><i class="bi bi-youtube me-2"></i>YouTube</a></li>
+            <li><a href="https://x.com/princeindah" target="_blank" rel="noopener"><i class="bi bi-twitter-x me-2"></i>X / Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <p class="small mb-0">&copy; <span id="year"></span> Prince Indah. All rights reserved.</p>
+        <p class="small mb-0"><a href="terms.html" class="text-white-50">Terms</a> · <a href="privacy.html" class="text-white-50">Privacy</a> · <a href="contact.html" class="text-white-50">Contact</a></p>
+      </div>
     </div>
   </footer>
 
-  <div class="demo-widget">
-    <button class="demo-btn" id="demoResetBtn" title="Reset demo data">
-      <i class="bi bi-arrow-clockwise"></i> Reset Demo Data
-    </button>
-    <div class="demo-status">Demo mode · localStorage active</div>
+  <div class="fab-container" id="fabContainer">
+    <div class="fab-menu" id="fabMenu">
+      <a href="tel:+254727779069" class="fab fab-call" aria-label="Call"><i class="bi bi-telephone-fill"></i></a>
+      <a href="https://wa.me/254727779069?text=Hello%20Prince%20Indah%2C%20I%27d%20like%20to%20book%20a%20show." target="_blank" rel="noopener" class="fab fab-whatsapp" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+    </div>
+    <button type="button" class="fab fab-main" id="fabMain" aria-label="Contact"><i class="bi bi-chat-dots-fill"></i></button>
   </div>
-  <div class="demo-toast" id="demoToast">Demo data reset to defaults.</div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    (function () {
+      var c = document.getElementById('fabContainer');
+      var m = document.getElementById('fabMain');
+      if (!c || !m) return;
+      m.addEventListener('click', function () {
+        var open = !c.classList.contains('open');
+        c.classList.toggle('open', open);
+        m.classList.toggle('open-icon', open);
+      });
+      document.addEventListener('click', function (e) {
+        if (!c.contains(e.target)) { c.classList.remove('open'); m.classList.remove('open-icon'); }
+      });
+    })();
+  </script>
+
 
   <div class="container text-center mt-5 mb-5" style="display:none;"></div>
 
@@ -166,7 +250,7 @@
       const venueEl = document.getElementById('ticketVenue');
       const doorsEl = document.getElementById('ticketDoors');
       const createdEl = document.getElementById('ticketCreated');
-      const qrContainer = document.getElementById('qrcode');
+      const qrContainer = document.getElementById('qrCodeSlot');
       const qrLabel = document.getElementById('ticketQrLabel');
       const lookupSection = document.getElementById('lookupSection');
       const ticketPass = document.getElementById('ticketPass');
@@ -200,8 +284,8 @@
         venueEl.textContent = ev ? ev.venue : '—';
         doorsEl.textContent = ev ? (ev.doors || '—') : '—';
         createdEl.textContent = fmtDate(ticket.createdAt);
-        qrContainer.innerHTML = '<div id="qrcode"></div>';
-        new QRCode(document.getElementById('qrcode'), {
+        qrContainer.innerHTML = '';
+        new QRCode(qrContainer, {
           text: ticket.id,
           width: 260,
           height: 260,
@@ -262,22 +346,28 @@
       const ticket = msaniiGetTicket(ticketId);
       if (!ticket) {
         ticketPass.style.display = 'none';
-        document.querySelector('.container').innerHTML = '<div class="ticket-not-found text-center py-5"><i class="bi bi-x-circle display-4 mb-3"></i><h5>Invalid Ticket</h5><p class="text-muted">Ticket <strong>' + ticketId + '</strong> was not found in the system.</p><a href="index.html" class="btn btn-gradient">Buy a Ticket</a></div>';
+        document.getElementById('ticketColumn').innerHTML = '<div class="ticket-not-found text-center py-5"><i class="bi bi-x-circle display-4 mb-3"></i><h5>Invalid Ticket</h5><p class="text-muted">Ticket <strong>' + ticketId + '</strong> was not found in the system.</p><a href="index.html" class="btn btn-gradient">Buy a Ticket</a></div>';
         return;
       }
 
       hideLookup();
       render(ticket);
 
-      document.getElementById('demoResetBtn').addEventListener('click', function () {
-        if (confirm('Reset all demo data (tickets, tiers, ledger) to defaults?')) {
-          msaniiResetDemo();
-          const toast = document.getElementById('demoToast');
-          toast.classList.add('show');
-          setTimeout(() => toast.classList.remove('show'), 2000);
-        }
-      });
+
     })();
   </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+

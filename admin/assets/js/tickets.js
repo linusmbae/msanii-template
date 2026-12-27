@@ -71,18 +71,17 @@
       tiersEmpty.style.display = 'none';
       if (!tiers.length) {
         tiersEmpty.style.display = '';
-        dt.rows.add([['No matching tiers.']]).draw();
         return;
       }
       dt.rows.add(tierRows(tiers)).draw();
-      if (dt) dt.columns.adjust().draw(false);
+      dt.columns.adjust().draw(false);
       return;
     }
 
-    tiersTable.innerHTML = '';
+    tiersTable.querySelector('tbody').innerHTML = '';
     tiersEmpty.style.display = 'none';
     if (!tiers.length) {
-      tiersTable.innerHTML = '<tr><td colspan="6" class="text-muted text-center py-4">No matching tiers.</td></tr>';
+      tiersTable.querySelector('tbody').innerHTML = '<tr><td colspan="6" class="text-muted text-center py-4">No matching tiers.</td></tr>';
       return;
     }
     tiers.forEach(function (tier) {
@@ -95,7 +94,7 @@
         '<td>' + sold + ' / ' + tier.quantity + '</td>' +
         '<td><div class="progress-wrap"><div class="progress-bar" style="width:' + pct + '%"></div></div></td>' +
         '<td><span class="badge ' + (tier.active ? 'badge-valid' : 'badge-danger') + '">' + (tier.active ? 'Active' : 'Inactive') + '</span></td>' +
-        '<td><button class="btn btn-sm btn-toggle edit-tier" data-id="' + tier.id + '"><i class="bi bi-pencil"></i></button> ' +
+        '<td style="white-space: nowrap"><button class="btn btn-sm btn-toggle edit-tier" data-id="' + tier.id + '"><i class="bi bi-pencil"></i></button> ' +
         '<button class="btn btn-sm btn-delete delete-tier" data-id="' + tier.id + '"><i class="bi bi-trash"></i></button></td>';
       tiersTable.appendChild(row);
     });
@@ -120,7 +119,7 @@
     var tier = currentTiers().find(function (t) { return t.id === id; });
     if (!tier) return;
     editTierId.value = tier.id;
-    tierForm.name.value = tier.name;
+    tierForm.tierName.value = tier.name;
     tierForm.price.value = tier.price;
     tierForm.quantity.value = tier.quantity;
     tierForm.perks.value = tier.perks || '';
@@ -159,7 +158,7 @@
     var tiers = currentTiers();
     var data = {
       id: editTierId.value || 'tier-' + Date.now(),
-      name: tierForm.name.value,
+      name: tierForm.tierName.value,
       price: parseFloat(tierForm.price.value),
       quantity: parseInt(tierForm.quantity.value),
       perks: tierForm.perks.value,
@@ -193,20 +192,17 @@
 
   if (window.jQuery && jQuery.fn && jQuery.fn.DataTable) {
     jQuery(document).ready(function () {
-      populateEventSelect();
-      renderTiers();
       dt = jQuery('#tiersTable').DataTable({
         pageLength: 10,
         searching: true,
         paging: true,
         ordering: true,
-        columnDefs: [{ orderable: false, targets: -1 }],
+        columnDefs: [{ orderable: false, targets: -1, className: 'action-td' }],
         language: { emptyTable: "No matching tiers." },
         dom: "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>><'row'<'col-sm-12'tr>><'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>"
       });
-      if (adminSearch) {
-        adminSearch.addEventListener('input', function () { dt.search(this.value).draw(); });
-      }
+      populateEventSelect();
+      renderTiers();
     });
   } else {
     populateEventSelect();

@@ -16,25 +16,25 @@ const MSANII_STORAGE = {
 
 const DEFAULT_ARTIST = {
   id: 'artist-001',
-  name: 'Maya Sol',
-  tagline: 'Neo-Soul • Live Experience',
-  bio: 'Maya Sol is a genre-blurring neo-soul vocalist and producer whose live shows have become the must-see event of the season. Expect sultry vocals, live instrumentation, and an unforgettable night.',
-  instagram: '@mayasolmusic',
-  twitter: '@mayasolmusic',
-  email: 'artist@demo.com'
+  name: 'Prince Indah',
+  tagline: 'Ohangla • Afro-Rhumba',
+  bio: 'Prince Indah is a Kenyan musician, songwriter, and composer in the Ohangla and Afro-Rhumba scenes. His single "Herawa Ni" won him the Pulse Music Video Award for Best Male Video in 2023, and he was named the Order of the Grand Warrior (OGW) in 2024. Known for vibrant, culturally rich live shows, he headlines festivals and tour dates across Kenya.',
+  instagram: '@princeindah',
+  twitter: '@princeindah',
+  email: 'bookings@prince-indah.live'
 };
 
 const DEFAULT_EVENT = {
   id: 'evt-001',
-  title: 'Midnight Garden — Live in Concert',
-  date: '2025-03-15',
-  startTime: '20:00',
+  title: 'Malaika Musicals @ 10 Years',
+  date: '2026-12-25',
+  startTime: '19:00',
   endTime: '23:00',
-  doors: 'Doors open at 7:00 PM',
-  venue: 'The Echo Hall • Downtown',
-  venueAddress: '458 Harmony Boulevard, Downtown',
-  description: 'An intimate, candlelit evening of neo-soul and live instrumentation. Maya Sol headlines with special guests. Limited capacity — once they are gone, they are gone.',
-  image: 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'1200\' height=\'800\' viewBox=\'0 0 1200 800\'%3E%3Cdefs%3E%3ClinearGradient id=\'g\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'%3E%3Cstop offset=\'0\' stop-color=\'%23eff6ff\'/%3E%3Cstop offset=\'0.5\' stop-color=\'%23e0e7ff\'/%3E%3Cstop offset=\'1\' stop-color=\'%23fce7f3\'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=\'1200\' height=\'800\' fill=\'url(%23g)\'/%3E%3Ccircle cx=\'220\' cy=\'180\' r=\'160\' fill=\'%2360a5fa\' opacity=\'0.35\'/%3E%3Ccircle cx=\'900\' cy=\'140\' r=\'200\' fill=\'%23a78bfa\' opacity=\'0.30\'/%3E%3Ccircle cx=\'1000\' cy=\'650\' r=\'220\' fill=\'%23f472b6\' opacity=\'0.25\'/%3E%3Ccircle cx=\'120\' cy=\'650\' r=\'120\' fill=\'%2334d399\' opacity=\'0.30\'/%3E%3C/svg%3E',
+  doors: 'Doors open at 6:00 PM',
+  venue: 'The Loch Hotel • Bondo',
+  venueAddress: 'The Loch Hotel, Bondo, Kenya',
+  description: 'Prince Indah headlines Malaika Musicals @ 10 Years — a milestone celebration in Bondo. Expect Ohangla and Afro-Rhumba classics, live instrumentation, and a night to remember. Limited capacity — buy direct from the artist.',
+  image: 'https://prince-indah.live/images/0/29860433/VividSingerattheMicrophone-SrDOA__4cGp3o7CY44Irzg.webp',
   totalCapacity: 165,
   tiers: [
     { id: 'tier-1', name: 'Early Bird', price: 45, quantity: 100, sold: 34, perks: 'General admission · Early entry', active: true },
@@ -45,15 +45,15 @@ const DEFAULT_EVENT = {
 
 const DEFAULT_EVENT_2 = {
   id: 'evt-002',
-  title: 'Acoustic Sunrise — Intimate Set',
-  date: '2025-03-15',
-  startTime: '18:00',
-  endTime: '19:30',
-  doors: 'Doors open at 5:30 PM',
-  venue: 'The Sunset Lounge • Westside',
-  venueAddress: '120 Dusk Avenue, Westside',
-  description: 'A warm, acoustic pre-show set with close-up vocals and minimal staging. An intimate morning/evening gathering before the main event.',
-  image: 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'1200\' height=\'800\' viewBox=\'0 0 1200 800\'%3E%3Cdefs%3E%3ClinearGradient id=\'h\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'%3E%3Cstop offset=\'0\' stop-color=\'%23fce7f3\'/%3E%3Cstop offset=\'0.5\' stop-color=\'%23e0e7ff\'/%3E%3Cstop offset=\'1\' stop-color=\'%23d1fae5\'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=\'1200\' height=\'800\' fill=\'url(%23h)\'/%3E%3Ccircle cx=\'200\' cy=\'200\' r=\'180\' fill=\'%23f472b6\' opacity=\'0.30\'/%3E%3Ccircle cx=\'850\' cy=\'180\' r=\'220\' fill=\'%2360a5fa\' opacity=\'0.28\'/%3E%3Ccircle cx=\'1000\' cy=\'700\' r=\'200\' fill=\'%23a78bfa\' opacity=\'0.30\'/%3E%3Ccircle cx=\'180\' cy=\'720\' r=\'140\' fill=\'%2334d399\' opacity=\'0.30\'/%3E%3C/svg%3E',
+  title: 'Tour Stop — Eldoret (Baniyas Square)',
+  date: '2026-12-21',
+  startTime: '19:30',
+  endTime: '23:00',
+  doors: 'Doors open at 6:30 PM',
+  venue: 'Baniyas Square • Eldoret',
+  venueAddress: 'Baniyas Square, Eldoret, Kenya',
+  description: 'Prince Indah stops the tour at Baniyas Square in Eldoret — a high-energy Ohangla and Afro-Rhumba night with live instrumentation. Tickets are sold direct with the artist.',
+  image: 'https://prince-indah.live/images/0/29874398/SmilingPerformerUnderWarmStageLights1-uB1fHzvkeP1IikXpqovqMA.webp',
   totalCapacity: 60,
   tiers: [
     { id: 'tier-4', name: 'General Admission', price: 35, quantity: 45, sold: 8, perks: 'General admission · Early entry', active: true },
@@ -61,12 +61,123 @@ const DEFAULT_EVENT_2 = {
   ]
 };
 
-const DEFAULT_EVENTS = [DEFAULT_EVENT, DEFAULT_EVENT_2];
+const DEFAULT_EVENT_3 = {
+  id: 'evt-003',
+  title: 'Tour Stop — Migori (Kokoriko Lounge)',
+  date: '2026-12-22',
+  startTime: '19:00',
+  endTime: '23:00',
+  doors: 'Doors open at 6:00 PM',
+  venue: 'Kokoriko Lounge • Migori',
+  venueAddress: 'Kokoriko Lounge, Migori, Kenya',
+  description: 'Prince Indah brings the Ohangla and Afro-Rhumba energy to Kokoriko Lounge in Migori. Direct artist checkout — buy your ticket straight from the artist.',
+  image: 'https://prince-indah.live/images/0/29875181/PassionateSingerUnderVibrantStageLights1-obwKF8RFxrkCGSMJvKrLgg.webp',
+  totalCapacity: 80,
+  tiers: [
+    { id: 'tier-6', name: 'General Admission', price: 30, quantity: 60, sold: 5, perks: 'General admission', active: true },
+    { id: 'tier-7', name: 'VIP', price: 80, quantity: 20, sold: 2, perks: 'VIP seating · Priority entry', active: true }
+  ]
+};
+
+const DEFAULT_EVENT_4 = {
+  id: 'evt-004',
+  title: 'Tour Stop — Busia (Quills Hotel)',
+  date: '2026-12-23',
+  startTime: '19:00',
+  endTime: '23:00',
+  doors: 'Doors open at 6:00 PM',
+  venue: 'Quills Hotel • Busia',
+  venueAddress: 'Quills Hotel, Busia, Kenya',
+  description: 'Prince Indah stops the tour at Quills Hotel in Busia — a night of Ohangla and Afro-Rhumba with live instrumentation.',
+  image: 'https://prince-indah.live/images/0/29875201/JoyfulSingerinGreenandWhiteCap-O4Er6n02TsiXQNCdtc2oRA.webp',
+  totalCapacity: 100,
+  tiers: [
+    { id: 'tier-8', name: 'General Admission', price: 30, quantity: 80, sold: 6, perks: 'General admission', active: true },
+    { id: 'tier-9', name: 'VIP', price: 85, quantity: 20, sold: 3, perks: 'VIP seating · Priority entry', active: true }
+  ]
+};
+
+const DEFAULT_EVENT_5 = {
+  id: 'evt-005',
+  title: 'Tour Stop — Bungoma (Tourist Hotel)',
+  date: '2026-12-24',
+  startTime: '19:00',
+  endTime: '23:00',
+  doors: 'Doors open at 6:00 PM',
+  venue: 'Tourist Hotel • Bungoma',
+  venueAddress: 'Tourist Hotel, Bungoma, Kenya',
+  description: 'Prince Indah performs live at Tourist Hotel in Bungoma — Ohangla and Afro-Rhumba classics with live instrumentation.',
+  image: 'https://prince-indah.live/images/0/29875183/LaughingOrangeTracksuitHostatEvent1-AiAuTJAKHEk6mn48rs9KPA.webp',
+  totalCapacity: 90,
+  tiers: [
+    { id: 'tier-10', name: 'General Admission', price: 30, quantity: 70, sold: 4, perks: 'General admission', active: true },
+    { id: 'tier-11', name: 'VIP', price: 80, quantity: 20, sold: 1, perks: 'VIP seating · Priority entry', active: true }
+  ]
+};
+
+const DEFAULT_EVENT_6 = {
+  id: 'evt-006',
+  title: 'Tour Stop — Homa-Bay (Raila Odinga Stadium)',
+  date: '2026-12-26',
+  startTime: '19:00',
+  endTime: '23:00',
+  doors: 'Doors open at 6:00 PM',
+  venue: 'Raila Odinga Stadium • Homa-Bay',
+  venueAddress: 'Raila Odinga Stadium, Homa-Bay, Kenya',
+  description: 'Prince Indah headlines at Raila Odinga Stadium in Homa-Bay — a major Ohangla and Afro-Rhumba concert. Limited capacity — buy direct.',
+  image: 'https://prince-indah.live/images/0/29875210/ElegantCouplePortraitinVibrantAttire-j6bMtMuuWuVE3AivC92LNw.webp',
+  totalCapacity: 500,
+  tiers: [
+    { id: 'tier-12', name: 'General Admission', price: 40, quantity: 400, sold: 20, perks: 'General admission', active: true },
+    { id: 'tier-13', name: 'VIP', price: 100, quantity: 80, sold: 5, perks: 'VIP seating · Priority entry', active: true },
+    { id: 'tier-14', name: 'VVIP', price: 250, quantity: 20, sold: 2, perks: 'VVIP lounge · Meet & greet', active: true }
+  ]
+};
+
+const DEFAULT_EVENT_7 = {
+  id: 'evt-007',
+  title: 'Tour Stop — Kisian Junction (Capital Hill)',
+  date: '2026-12-27',
+  startTime: '19:00',
+  endTime: '23:00',
+  doors: 'Doors open at 6:00 PM',
+  venue: 'Capital Hill • Kisian Junction',
+  venueAddress: 'Capital Hill, Kisian Junction, Kenya',
+  description: 'Prince Indah closes the tour at Capital Hill in Kisian Junction — Ohangla and Afro-Rhumba classics with live instrumentation.',
+  image: 'https://prince-indah.live/images/0/29875208/FocusedSingerwithGlitteringMicrophone-SlUCdXQ76wEoUQmf61DJLg.webp',
+  totalCapacity: 120,
+  tiers: [
+    { id: 'tier-15', name: 'General Admission', price: 30, quantity: 90, sold: 3, perks: 'General admission', active: true },
+    { id: 'tier-16', name: 'VIP', price: 80, quantity: 30, sold: 1, perks: 'VIP seating · Priority entry', active: true }
+  ]
+};
+
+const DEFAULT_EVENT_8 = {
+  id: 'evt-008',
+  title: 'The End Year Party — Club Da Place',
+  date: '2026-12-31',
+  startTime: '20:00',
+  endTime: '03:00',
+  doors: 'Doors open at 7:00 PM',
+  venue: 'Club Da Place • Mambolea, Kisumu',
+  venueAddress: 'Club Da Place, Mambolea, Kisumu, Kenya',
+  description: 'Ring in the New Year with Prince Indah and Malaika Musicals at Club Da Place in Kisumu. The End Year Party — music, celebration, and a countdown to 2027.',
+  image: 'https://prince-indah.live/images/0/29875375/Red-HattedPerformerUnderStageLights2-VqQtk52SrKZ2tnJHdm5QBw.webp',
+  totalCapacity: 300,
+  tiers: [
+    { id: 'tier-17', name: 'Regular', price: 50, quantity: 200, sold: 10, perks: 'General admission', active: true },
+    { id: 'tier-18', name: 'VIP', price: 120, quantity: 80, sold: 4, perks: 'VIP seating · Priority entry', active: true },
+    { id: 'tier-19', name: 'VVIP', price: 300, quantity: 20, sold: 1, perks: 'VVIP lounge · Meet & greet · Bottle service', active: true }
+  ]
+};
+
+const DEFAULT_EVENTS = [DEFAULT_EVENT, DEFAULT_EVENT_2, DEFAULT_EVENT_3, DEFAULT_EVENT_4, DEFAULT_EVENT_5, DEFAULT_EVENT_6, DEFAULT_EVENT_7, DEFAULT_EVENT_8];
+
 
 const DEFAULT_PAYOUT = {
-  accountHolder: 'Maya Sol',
-  bank: 'First Metro Bank',
-  accountNumber: '**** 8294',
+  accountHolder: 'Prince Indah',
+  bank: 'M-Pesa / Equity Bank',
+  accountNumber: '**** 7790',
   currency: 'USD'
 };
 
@@ -90,15 +201,34 @@ function msaniiGetArtist() {
   return a || DEFAULT_ARTIST;
 }
 
-function msaniiSaveArtist(artist) {
-  msaniiSet(MSANII_STORAGE.ARTIST, artist);
-  window.dispatchEvent(new CustomEvent('msanii:artist-update', { detail: artist }));
-  return artist;
-}
-
 function msaniiGetEvents() {
   const events = msaniiGet(MSANII_STORAGE.EVENTS, null);
-  if (events && events.length) return events;
+  if (events && events.length) {
+    const fixed = events.map(function (ev) {
+      if (ev.image && (ev.image.indexOf('data:') === 0 || ev.image.indexOf('placeholder') >= 0)) {
+        if (ev.id === 'evt-001') {
+          ev.image = 'https://prince-indah.live/images/0/29860433/VividSingerattheMicrophone-SrDOA__4cGp3o7CY44Irzg.webp';
+        } else if (ev.id === 'evt-002') {
+          ev.image = 'https://prince-indah.live/images/0/29874398/SmilingPerformerUnderWarmStageLights1-uB1fHzvkeP1IikXpqovqMA.webp';
+        } else {
+          ev.image = DEFAULT_EVENT.image;
+        }
+      }
+      return ev;
+    });
+    msaniiSet(MSANII_STORAGE.EVENTS, fixed);
+    // Merge in any new default events not yet present (preserves tickets)
+    const existingIds = new Set(fixed.map(function (e) { return e.id; }));
+    let changed = false;
+    DEFAULT_EVENTS.forEach(function (def) {
+      if (!existingIds.has(def.id)) {
+        fixed.push(def);
+        changed = true;
+      }
+    });
+    if (changed) msaniiSet(MSANII_STORAGE.EVENTS, fixed);
+    return fixed;
+  }
   return DEFAULT_EVENTS;
 }
 
@@ -113,6 +243,12 @@ function msaniiGetEvent(eventId) {
     const found = events.find(e => e.id === eventId);
     if (found) return found;
   }
+  // Prefer the next upcoming event for the featured slot
+  const now = Date.now();
+  const upcoming = events
+    .filter(e => e && e.date && new Date(e.date + 'T' + (e.startTime || '23:59') + ':00').getTime() > now)
+    .sort((a, b) => new Date(a.date + 'T' + (a.startTime || '00:00')).getTime() - new Date(b.date + 'T' + (b.startTime || '00:00')).getTime());
+  if (upcoming.length) return upcoming[0];
   return events[0];
 }
 
@@ -266,76 +402,72 @@ function msaniiSetTicketStatus(ticketId, status) {
 
 /* ---------- demo reset / seed ---------- */
 function msaniiSeedDemoRecords() {
-  const tickets = msaniiGetTickets();
-  if (tickets.length > 0) return;
-  const events = msaniiGetEvents();
-  const ledger = [];
-  const now = new Date();
-  const names = [
+  var tickets = msaniiGetTickets();
+  var ledger = msaniiGetLedger();
+  if (ledger.length > 0) return;
+  var events = msaniiGetEvents();
+  var names = [
     'Alex Rivera', 'Jordan Kim', 'Samira Hassan', 'Darius Boone', 'Camila Mendes',
     'Elijah Price', 'Zara Malik', 'Miles Carter', 'Nia Thompson', 'Omar Khalid',
     'Sofia Ruiz', 'Liam O\'Connor', 'Amina Diallo', 'Kai Watanabe', 'Leila Farouk',
     'Noah Bennett', 'Yasmin Ali', 'Felix Gardner', 'Rhea Kapoor', 'Theo Marsh',
     'Imani Brooks', 'Declan Pierce', 'Aisha Ndiaye', 'Hugo Leclerc', 'Maya Chen'
   ];
-  const methods = ['Card', 'Mobile Money', 'Bank Transfer'];
-  let ticketCounter = 1;
-  events.forEach((ev) => {
-    (ev.tiers || []).forEach((tier) => {
-      let remaining = tier.sold || 0;
-      while (remaining > 0) {
-        const qty = remaining >= 2 && Math.random() < 0.3 ? 2 : 1;
-        const actualQty = Math.min(qty, remaining);
-        remaining -= actualQty;
-        const name = names[ticketCounter % names.length];
-        const ticketId = 'TKT-' + String(100000 + ticketCounter).padStart(6, '0');
-        const createdAt = new Date(now);
-        createdAt.setDate(createdAt.getDate() - Math.floor(Math.random() * 30));
-        createdAt.setHours(10 + Math.floor(Math.random() * 14), Math.floor(Math.random() * 60), Math.floor(Math.random() * 60));
-        const checkedIn = Math.random() < 0.25;
-        let checkedInAt = null;
-        if (checkedIn) {
-          const ci = new Date(createdAt);
-          ci.setDate(ci.getDate() + 1 + Math.floor(Math.random() * 5));
-          ci.setHours(18 + Math.floor(Math.random() * 6), 0, 0);
-          checkedInAt = ci.toISOString();
+  var methods = ['Card', 'Mobile Money', 'Bank Transfer'];
+  var ticketCounter = 1;
+  var now = new Date();
+  if (tickets.length === 0) {
+    events.forEach(function (ev) {
+      (ev.tiers || []).forEach(function (tier) {
+        var remaining = tier.sold || 0;
+        while (remaining > 0) {
+          var qty = remaining >= 2 && Math.random() < 0.3 ? 2 : 1;
+          var actualQty = Math.min(qty, remaining);
+          remaining -= actualQty;
+          var name = names[ticketCounter % names.length];
+          var ticketId = 'TKT-' + String(100000 + ticketCounter).padStart(6, '0');
+          var createdAt = new Date(now);
+          createdAt.setDate(createdAt.getDate() - Math.floor(Math.random() * 30));
+          createdAt.setHours(10 + Math.floor(Math.random() * 14), Math.floor(Math.random() * 60), Math.floor(Math.random() * 60));
+          var ticket = {
+            id: ticketId,
+            eventId: ev.id,
+            eventTitle: ev.title,
+            tierId: tier.id,
+            tierName: tier.name,
+            tierPrice: tier.price,
+            attendeeName: name,
+            email: name.toLowerCase().replace(' ', '.') + '@example.com',
+            phone: '+1 (555) ' + String(100 + Math.floor(Math.random() * 900)) + '-' + String(1000 + Math.floor(Math.random() * 9000)),
+            quantity: actualQty,
+            amount: tier.price * actualQty,
+            status: 'valid',
+            createdAt: createdAt.toISOString(),
+            qrData: ticketId
+          };
+          tickets.push(ticket);
+          ticketCounter++;
         }
-        const ticket = {
-          id: ticketId,
-          eventId: ev.id,
-          eventTitle: ev.title,
-          tierId: tier.id,
-          tierName: tier.name,
-          tierPrice: tier.price,
-          attendeeName: name,
-          email: name.toLowerCase().replace(' ', '.') + '@example.com',
-          phone: '+1 (555) ' + String(100 + Math.floor(Math.random() * 900)) + '-' + String(1000 + Math.floor(Math.random() * 9000)),
-          quantity: actualQty,
-          amount: tier.price * actualQty,
-          status: checkedIn ? 'checked_in' : 'valid',
-          checkedInAt,
-          createdAt: createdAt.toISOString(),
-          qrData: ticketId
-        };
-        tickets.push(ticket);
-        ledger.unshift({
-          id: 'txn-' + Date.now() + ticketCounter,
-          ticketId: ticket.id,
-          attendeeName: ticket.attendeeName,
-          email: ticket.email,
-          tier: ticket.tierName,
-          eventId: ev.id,
-          eventTitle: ev.title,
-          amount: ticket.amount,
-          status: 'Wired to Artist Account',
-          date: ticket.createdAt,
-          method: methods[Math.floor(Math.random() * methods.length)]
-        });
-        ticketCounter++;
-      }
+      });
+    });
+    msaniiSet(MSANII_STORAGE.TICKETS, tickets);
+  }
+  tickets.forEach(function (t, i) {
+    ledger.unshift({
+      id: 'txn-' + Date.now() + (i + 1),
+      ticketId: t.id,
+      attendeeName: t.attendeeName,
+      email: t.email,
+      tier: t.tierName,
+      eventId: t.eventId,
+      eventTitle: t.eventTitle,
+      amount: t.amount,
+      status: 'Wired to Artist Account',
+      date: t.createdAt,
+      method: methods[i % methods.length]
     });
   });
-  msaniiSet(MSANII_STORAGE.TICKETS, tickets);
+  console.log('[Msanii SeedDemoRecords] Ledger entries generated:', ledger.length, 'entries');
   msaniiSet(MSANII_STORAGE.LEDGER, ledger);
 }
 
@@ -366,9 +498,12 @@ function msaniiSeed() {
   localStorage.setItem(MSANII_STORAGE.ARTIST, JSON.stringify(DEFAULT_ARTIST));
   localStorage.setItem(MSANII_STORAGE.EVENTS, JSON.stringify(events));
   localStorage.setItem(MSANII_STORAGE.TICKETS, JSON.stringify([]));
+  console.log('[Msanii Seed] Events saved:', events.length, 'events');
+  console.log('[Msanii Seed] Tickets saved: []');
   msaniiSeedDemoRecords();
   localStorage.setItem(MSANII_STORAGE.PAYOUT, JSON.stringify(DEFAULT_PAYOUT));
-  localStorage.setItem(MSANII_STORAGE.LEDGER, JSON.stringify([]));
+  console.log('[Msanii Seed] Payout saved:', DEFAULT_PAYOUT);
+  console.log('[Msanii Seed] Ledger saved:', msaniiGetLedger().length, 'entries');
   localStorage.setItem(MSANII_STORAGE.SEED, '1');
 }
 
@@ -377,3 +512,8 @@ if (typeof window !== 'undefined') {
   msaniiSeed();
   msaniiSeedDemoRecords();
 }
+
+
+
+
+
