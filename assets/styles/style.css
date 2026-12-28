@@ -1088,3 +1088,156 @@ table.dataTable tbody tr:hover {
   border-radius: 12px;
 }
 .ledger-loader .spinner-border { width: 2.5rem; height: 2.5rem; }
+
+/* Navbar toggler: match reference (toi) — 3 lines, aria-expanded toggle */
+.custom-toggler {
+  border: none !important;
+  background: transparent !important;
+  padding: 0.25rem !important;
+  outline: none !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.custom-toggler:focus,
+.custom-toggler:active,
+.custom-toggler:visited {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.custom-toggler .toggler-line {
+  display: block;
+  height: 2px;
+  background-color: #1f2937;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+}
+.custom-toggler .toggler-line.long { width: 24px; }
+.custom-toggler .toggler-line.mid { width: 16px; }
+.custom-toggler .toggler-line.short { width: 10px; }
+.custom-toggler[aria-expanded="true"] .toggler-line.long {
+  width: 24px;
+  transform: translateY(6px) rotate(45deg);
+}
+.custom-toggler[aria-expanded="true"] .toggler-line.mid {
+  opacity: 0;
+}
+.custom-toggler[aria-expanded="true"] .toggler-line.short {
+  width: 24px;
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Lightbox for gallery image viewing */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+.lightbox.active {
+  display: flex;
+}
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lightbox-img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  display: block;
+}
+.lightbox-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  font-size: 36px;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: none;
+}
+.lightbox-nav button {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.lightbox-nav button:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+.lightbox-caption {
+  margin-top: 12px;
+  color: #fff;
+  font-size: 14px;
+}
+
+/* Gallery item hover effects */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+.gallery-item img {
+  transition: transform 0.4s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+.zoom-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 22px;
+  background: rgba(234, 0, 50, 0.9);
+  padding: 8px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.gallery-item:hover .zoom-icon {
+  opacity: 1;
+}

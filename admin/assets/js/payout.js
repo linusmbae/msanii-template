@@ -10,7 +10,7 @@
   var loaderEl = document.getElementById('ledgerLoader');
   var dt = null;
 
-  function fmtMoney(n) { return '$' + Number(n || 0).toFixed(2); }
+  function fmtMoney(n) { return 'KSh ' + Number(n || 0).toLocaleString('en-KE', {minimumFractionDigits:2}); }
   function fmtDate(iso) {
     if (!iso) return '—';
     return new Date(iso).toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -132,3 +132,5 @@
   }
 
 })();
+
+

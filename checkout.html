@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Checkout | Prince Indah — Msanii</title>
+  <link rel="icon" type="image/png" href="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" sizes="32x32">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand brand d-flex align-items-center" href="index.html">
+        <img src="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" alt="Prince Indah" class="brand-mark-img" style="height:36px;width:36px;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:50%;background:#fff;border:1px solid #b91c1c;padding:2px;">
+        <span>PRINCE INDAH</span>
+      </a>
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+  <span class="toggler-line long"></span>
+  <span class="toggler-line mid"></span>
+  <span class="toggler-line short"></span>
+</button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto nav-links">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="tour-dates.html">Tour Dates</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="bookings.html">Bookings</a></li>
+          <li class="nav-item"><a class="nav-link" href="ticket.html">Lookup Ticket</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section" style="padding-top: 120px; padding-bottom: 20px;"><div class="container"><nav aria-label="breadcrumb"><ol class="breadcrumb mb-0"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item"><a href="event.html">Events</a></li><li class="breadcrumb-item active" aria-current="page">Checkout</li></ol></nav></div></section>
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-5 col-xl-4">
+          <!-- Event details column -->
+          <div class="admin-card rounded-0" style="padding:0;">
+            <div class="checkout-header rounded-0 p-3" id="checkoutHeader">
+              <div class="d-flex align-items-start gap-3 mb-2">
+                <div class="flex-shrink-0">
+                  <img id="checkoutEventImage" src="" alt="" class="rounded-0" style="width:80px;height:80px;object-fit:cover;">
+                </div>
+                <div>
+                  <h5 class="mb-1" id="checkoutEventTitle">Event Title</h5>
+                  <p class="small text-muted mb-0" id="checkoutEventMeta">Date · Time · Venue</p>
+                </div>
+              </div>
+              <p class="small text-muted mb-2" id="checkoutEventDesc"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 col-xl-8">
+          <!-- Checkout form column -->
+          <div class="admin-card rounded-0" style="padding:0;">
+            <div class="p-3" id="checkoutBody">
+              <div class="text-center mb-3">
+                <h6 class="mb-2">Complete Your Purchase</h6>
+                <p class="small text-muted">Secure direct checkout — funds wire directly to Prince Indah's payout account.</p>
+              </div>
+
+              <form id="checkoutForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control rounded-0" name="attendeeName" placeholder="Alex Rivera" required>
+                    <div class="invalid-feedback">Please enter your full name.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control rounded-0" name="email" placeholder="alex@example.com" required>
+                    <div class="invalid-feedback">Please enter a valid email.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control rounded-0" name="phone" placeholder="+254 727 779 069" required>
+                    <div class="invalid-feedback">Please enter your phone number.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Ticket Tier</label>
+                    <select class="form-select rounded-0" name="tierId" id="checkoutTierSelect" required>
+                      <option value="">Select a tier</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a ticket tier.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Quantity</label>
+                    <select class="form-select rounded-0" name="quantity" id="checkoutQuantity">
+                      <option value="1">1 Ticket</option>
+                      <option value="2">2 Tickets</option>
+                      <option value="4">4 Tickets</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Payment Method</label>
+                  <div class="payment-options">
+                    <label class="payment-option active rounded-0 d-flex align-items-center gap-2 p-2 border border-soft rounded-0">
+                      <input type="radio" name="paymentMethod" value="card" checked>
+                      <i class="bi bi-credit-card"></i> Card
+                    </label>
+                    <label class="payment-option rounded-0 d-flex align-items-center gap-2 p-2 border-soft rounded-0">
+                      <input type="radio" name="paymentMethod" value="mobile">
+                      <i class="bi bi-phone"></i> Mobile Money
+                    </label>
+                    <label class="payment-option rounded-0 d-flex align-items-center gap-2 p-2 border-soft rounded-0">
+                      <input type="radio" name="paymentMethod" value="bank">
+                      <i class="bi bi-building"></i> Bank Transfer
+                    </label>
+                  </div>
+                </div>
+
+                <div class="text-end mb-3">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted small">Total</span>
+                     <strong id="checkoutTotal">KSh 0.00</strong>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-gradient rounded-0 w-100 py-2" id="checkoutPayBtn">
+                  <span class="pay-label">Pay &amp; Get Ticket</span>
+                  <span class="processing-spinner d-none" id="checkoutSpinner">
+                    <span class="spinner-border spinner-border-sm" role="status"></span> Processing…
+                  </span>
+                </button>
+                <p class="small text-muted text-center mt-2 mb-0">By purchasing, you agree to our <a href="terms.html">Terms</a> &amp; <a href="privacy.html">Privacy</a>.</p>
+              </form>
+
+              <div id="checkoutError" class="alert alert-danger rounded-0 d-none mt-3"></div>
+              <div id="checkoutSuccess" class="alert alert-success rounded-0 d-none mt-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer-dark">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <img src="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" alt="Prince Indah" style="height:36px;width:36px;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:50%;background:#fff;border:1px solid #b91c1c;padding:2px;">
+            <span class="footer-brand-text">PRINCE INDAH</span>
+          </div>
+          <p class="small mb-0">Artist-owned ticketing &amp; QR verification for <strong>Prince Indah</strong> — Ohangla &amp; Afro-Rhumba. Buy direct, scan at the gate.</p>
+        </div>
+        <div class="col-md-2">
+          <h6 class="footer-heading">Explore</h6>
+          <ul class="list-unstyled small footer-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="tour-dates.html">Tour Dates</a></li>
+            <li><a href="event.html">Events</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="footer-heading">Contact &amp; Booking</h6>
+          <ul class="list-unstyled small footer-nav">
+            <li><i class="bi bi-telephone-fill me-2"></i><a href="tel:+254727779069">+254 727 779 069</a></li>
+            <li><i class="bi bi-whatsapp me-2"></i><a href="https://wa.me/254727779069?text=Hello%20Prince%20Indah%2C%20I%27d%20like%20to%20book%20a%20show." target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><i class="bi bi-envelope-fill me-2"></i><a href="mailto:bookings@prince-indah.live">bookings@prince-indah.live</a></li>
+            <li><i class="bi bi-geo-alt-fill me-2"></i>Nairobi, Kenya</li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6 class="footer-heading">Follow Us</h6>
+          <ul class="list-unstyled small footer-nav">
+            <li><a href="https://www.facebook.com/JanabiRuoth" target="_blank" rel="noopener"><i class="bi bi-facebook me-2"></i>Facebook</a></li>
+            <li><a href="https://www.instagram.com/princeindah" target="_blank" rel="noopener"><i class="bi bi-instagram me-2"></i>Instagram</a></li>
+            <li><a href="https://tiktok.com/@prince_indah" target="_blank" rel="noopener"><i class="bi bi-tiktok me-2"></i>TikTok</a></li>
+            <li><a href="https://www.youtube.com/@princeindah" target="_blank" rel="noopener"><i class="bi bi-youtube me-2"></i>YouTube</a></li>
+            <li><a href="https://x.com/princeindah" target="_blank" rel="noopener"><i class="bi bi-twitter-x me-2"></i>X / Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <p class="small mb-0">&copy; <span id="year"></span> Prince Indah. All rights reserved.</p>
+        <p class="small mb-0"><a href="terms.html" class="text-white-50">Terms</a> · <a href="privacy.html" class="text-white-50">Privacy</a> · <a href="contact.html" class="text-white-50">Contact</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="fab-container" id="fabContainer">
+    <div class="fab-menu" id="fabMenu">
+      <a href="tel:+254727779069" class="fab fab-call" aria-label="Call"><i class="bi bi-telephone-fill"></i></a>
+      <a href="https://wa.me/254727779069?text=Hello%20Prince%20Indah%2C%20I%27d%20like%20to%20book%20a%20show." target="_blank" rel="noopener" class="fab fab-whatsapp" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+    </div>
+    <button type="button" class="fab fab-main" id="fabMain" aria-label="Contact"><i class="bi bi-chat-dots-fill"></i></button>
+  </div>
+
+  <script>
+    document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());
+  </script>
+  <script>
+    (function () {
+      var c = document.getElementById('fabContainer');
+      var m = document.getElementById('fabMain');
+      if (!c || !m) return;
+      m.addEventListener('click', function () {
+        var open = !c.classList.contains('open');
+        c.classList.toggle('open', open);
+        m.classList.toggle('open-icon', open);
+      });
+      document.addEventListener('click', function (e) {
+        if (!c.contains(e.target)) { c.classList.remove('open'); m.classList.remove('open-icon'); }
+      });
+    })();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const eventId = params.get('id');
+      const preselectTier = params.get('tier');
+      const ev = msaniiGetEvent(eventId);
+
+      const header = document.getElementById('checkoutHeader');
+      const body = document.getElementById('checkoutBody');
+      const titleEl = document.getElementById('checkoutEventTitle');
+      const metaEl = document.getElementById('checkoutEventMeta');
+      const descEl = document.getElementById('checkoutEventDesc');
+      const imgEl = document.getElementById('checkoutEventImage');
+      const tierSel = document.getElementById('checkoutTierSelect');
+      const qtySel = document.getElementById('checkoutQuantity');
+      const totalEl = document.getElementById('checkoutTotal');
+      const payBtn = document.getElementById('checkoutPayBtn');
+      const spinner = document.getElementById('checkoutSpinner');
+      const payLabel = document.querySelector('.pay-label');
+      const form = document.getElementById('checkoutForm');
+      const errorEl = document.getElementById('checkoutError');
+      const successEl = document.getElementById('checkoutSuccess');
+
+      if (!ev) {
+        header.innerHTML = '<div class="p-4 text-center"><h5>Event not found</h5><p class="text-muted">The event you requested does not exist.</p><a href="event.html" class="btn btn-gradient rounded-0">Browse Events</a></div>';
+        body.style.display = 'none';
+        return;
+      }
+
+      const when = msaniiEventWhen(ev);
+      titleEl.textContent = ev.title;
+      metaEl.textContent = when.dateStr + ' · ' + when.timeStr + ' · ' + ev.venue;
+      descEl.textContent = ev.description;
+      imgEl.src = ev.image || 'assets/img/placeholder.svg';
+      imgEl.alt = ev.title;
+
+      // Populate tiers
+      const tiers = (ev.tiers || []).filter(t => t.active);
+      tierSel.innerHTML = '<option value="">Select a tier</option>';
+      tiers.forEach(t => {
+        const remaining = Math.max(t.quantity - (t.sold || 0), 0);
+        const o = document.createElement('option');
+        o.value = t.id;
+        o.textContent = t.name + ' — KSh ' + Number(t.price).toFixed(2) + ' (' + remaining + ' left)';
+        if (remaining <= 0) o.disabled = true;
+        tierSel.appendChild(o);
+      });
+      if (preselectTier && tierSel.querySelector(`option[value="${preselectTier}"]`)) {
+        tierSel.value = preselectTier;
+        updateTotal();
+      }
+
+      function updateTotal() {
+        const tier = tiers.find(t => t.id === tierSel.value);
+        const qty = parseInt(qtySel.value) || 1;
+        if (tier) {
+          totalEl.textContent = 'KSh ' + Number(tier.price * qty).toFixed(2);
+        } else {
+          totalEl.textContent = 'KSh 0.00';
+        }
+      }
+
+      tierSel.addEventListener('change', updateTotal);
+      qtySel.addEventListener('change', updateTotal);
+      updateTotal();
+
+      // Payment option visual toggle
+      document.querySelectorAll('.payment-option input[name="paymentMethod"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          document.querySelectorAll('.payment-option').forEach(function (opt) {
+            opt.classList.remove('active', 'border-soft');
+            opt.classList.add('border-soft');
+          });
+          radio.closest('.payment-option').classList.add('active');
+        });
+      });
+
+      function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        errorEl.classList.add('d-none');
+        successEl.classList.add('d-none');
+
+        if (!form.checkValidity()) {
+          e.stopPropagation();
+          form.classList.add('was-validated');
+          return;
+        }
+
+        const tier = tiers.find(t => t.id === tierSel.value);
+        if (!tier || Math.max(tier.quantity - (tier.sold || 0), 0) <= 0) {
+          errorEl.textContent = 'The selected tier is sold out. Please choose another.';
+          errorEl.classList.remove('d-none');
+          return;
+        }
+
+        payBtn.disabled = true;
+        if (spinner) spinner.classList.remove('d-none');
+        if (payLabel) payLabel.style.display = 'none';
+
+        const fd = new FormData(form);
+        const ticket = msaniiCreateTicketOrder({
+          eventId: ev.id,
+          tierId: fd.get('tierId'),
+          attendeeName: fd.get('attendeeName'),
+          email: fd.get('email'),
+          phone: fd.get('phone'),
+          quantity: fd.get('quantity'),
+          paymentMethod: fd.get('paymentMethod')
+        });
+
+        payBtn.disabled = false;
+        if (spinner) spinner.classList.add('d-none');
+        if (payLabel) payLabel.style.display = 'inline';
+
+        if (!ticket) {
+          errorEl.textContent = 'Unable to process order: the selected tier may be sold out. Please try another tier or quantity.';
+          errorEl.classList.remove('d-none');
+          return;
+        }
+
+        // Send confirmation email with PDF attachment
+        const content = `
+          <p>Thank you, <strong>${escapeHtml(ticket.attendeeName)}!</strong> Your ticket is confirmed.</p>
+          <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
+            <tr><td style="padding: 8px 0; color: #64748b; width: 40%;"><strong>Ticket ID</strong></td><td style="padding: 8px 0; font-weight: 700; text-align: right;">${escapeHtml(ticket.id)}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Event</strong></td><td style="padding: 8px 0; font-weight: 700; text-align: right;">${escapeHtml(ticket.eventTitle)}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Tier</strong></td><td style="padding: 8px 0; text-align: right;">${escapeHtml(ticket.tierName)}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Date &amp; Time</strong></td><td style="padding: 8px 0; text-align: right;">${escapeHtml(when.dateStr + ' · ' + when.timeStr)}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Venue</strong></td><td style="padding: 8px 0; text-align: right;">${escapeHtml(ev ? ev.venue : '')}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Quantity</strong></td><td style="padding: 8px 0; text-align: right;">${ticket.quantity}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;"><strong>Amount Paid</strong></td><td style="padding: 8px 0; font-weight: 700; text-align: right;">KSh ${Number(ticket.amount).toLocaleString('en-KE', {minimumFractionDigits:2})}</td></tr>
+          </table>
+          <p style="color: #64748b; font-size: 14px;">Present your ticket (printed or on your phone) at the venue entrance. Each ticket can only be scanned once.</p>
+          <p style="color: #64748b; font-size: 14px;">See you there! — Prince Indah &amp; the Msanii Team</p>
+        `;
+
+        try {
+          const res = await fetch('includes/send-email.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              to: ticket.email,
+              subject: 'Your Ticket — ' + escapeHtml(ticket.eventTitle) + ' (' + escapeHtml(ticket.id) + ')',
+              body: content,
+              fromName: 'Prince Indah',
+              fromEmail: 'info@siasainsight.co.ke',
+              replyTo: 'bookings@prince-indah.live',
+              ticket: {
+                id: ticket.id,
+                eventTitle: ticket.eventTitle,
+                tierName: ticket.tierName,
+                eventDate: when.dateStr,
+                eventTime: when.timeStr,
+                venue: ev ? ev.venue : '',
+                attendeeName: ticket.attendeeName,
+                quantity: ticket.quantity,
+                amount: ticket.amount
+              }
+            })
+          });
+          const data = await res.json();
+          if (!data.success) {
+            console.warn('[Ticket Email] Failed:', data.error);
+          }
+        } catch (err) {
+          console.warn('[Ticket Email] Error:', err.message);
+        }
+
+        successEl.innerHTML = '<h6 class="mb-2">Purchase confirmed!</h6><p class="mb-0">Your ticket <strong>' + ticket.id + '</strong> has been created and a confirmation has been emailed to you.</p>';
+        successEl.classList.remove('d-none');
+        form.reset();
+        form.classList.remove('was-validated');
+        updateTotal();
+
+        setTimeout(function () {
+          window.location.href = 'ticket.html?id=' + encodeURIComponent(ticket.id);
+        }, 1500);
+      });
+    })();
+  </script>
+</body>
+</html>

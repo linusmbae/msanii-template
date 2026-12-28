@@ -1,0 +1,35 @@
+2026-12-28 00:27:04 - send_mail_function CALLED
+  To: linusmutugi6727@gmail.com
+  Subject: Your Ticket — Malaika Musicals @ 10 Years (TKT-389548)
+  From: Prince Indah <info@siasainsight.co.ke>
+  Reply-To: bookings@prince-indah.live
+  DB Config: null
+  File Config: exists
+2026-12-28 00:27:04 - Email config source: file
+  To: linusmutugi6727@gmail.com
+  Subject: Your Ticket — Malaika Musicals @ 10 Years (TKT-389548)
+  SMTP: siasainsight.co.ke:465
+  From: Prince Indah <info@siasainsight.co.ke>
+  Reply-To: bookings@prince-indah.live
+2026-12-28 00:27:04 - Attempting SMTP connection
+  DSN: smtp://info%40siasainsight.co.ke:****@siasainsight.co.ke:465?encryption=ssl&verify_peer=0
+2026-12-28 00:27:07 - Email sent successfully
+  To: linusmutugi6727@gmail.com
+  Subject: Your Ticket — Malaika Musicals @ 10 Years (TKT-389548)
+  Config source: file
+  SMTP: siasainsight.co.ke:465
+  From: Prince Indah <info@siasainsight.co.ke>
+  Reply-To: bookings@prince-indah.live
+  Body preview: 
+
+
+
+    
+    
+    Your Ticket — Malaika Musicals @ 10 Years (TKT-389548)
+
+
+    
+        
+         
+

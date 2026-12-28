@@ -36,7 +36,7 @@
         t.eventTitle || '—',
         t.attendeeName,
         t.tierName,
-        '$' + Number(t.amount || 0).toFixed(2),
+        'KSh ' + Number(t.amount || 0).toLocaleString('en-KE', {minimumFractionDigits:2}),
         '<span class="badge ' + statusClass + '">' + statusLabel + '</span>',
         '<a href="ticket.html?id=' + encodeURIComponent(t.id) + '" class="btn btn-sm btn-ghost" title="View ticket"><i class="bi bi-qr-code"></i></a> ' + actionBtn
       ];
@@ -195,3 +195,5 @@
   }
 
 })();
+
+

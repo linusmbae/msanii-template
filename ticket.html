@@ -7,6 +7,7 @@
   <link rel="icon" type="image/png" href="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" sizes="32x32">  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <link rel="stylesheet" href="assets/styles/style.css">
   <style>
     @page { margin: 0; size: letter portrait; }
@@ -41,15 +42,18 @@
         <img src="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" alt="Prince Indah" class="brand-mark-img" style="height:36px;width:36px;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:50%;background:#fff;border:1px solid #b91c1c;padding:2px;">
         <span>PRINCE INDAH</span>
       </a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+  <span class="toggler-line long"></span>
+  <span class="toggler-line mid"></span>
+  <span class="toggler-line short"></span>
+</button>
       <div class="collapse navbar-collapse" id="mainNav">
                         <ul class="navbar-nav ms-auto nav-links">
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
           <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
           <li class="nav-item"><a class="nav-link" href="tour-dates.html">Tour Dates</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
           <li class="nav-item"><a class="nav-link" href="bookings.html">Bookings</a></li>
           <li class="nav-item"><a class="nav-link active" href="ticket.html">Lookup Ticket</a></li>
           <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
@@ -81,7 +85,7 @@
               </div>
               <div class="ticket-field mb-3">
                 <span class="label">Tier</span>
-                <span class="value" id="ticketTier">General Admission · $0</span>
+                <span class="value" id="ticketTier">General Admission · KSh 0</span>
               </div>
               <div class="ticket-field mb-3">
                 <span class="label">Ticket ID</span>
@@ -93,7 +97,7 @@
               </div>
               <div class="ticket-field mb-3">
                 <span class="label">Amount Paid</span>
-                <span class="value" id="ticketAmount">$0</span>
+                <span class="value" id="ticketAmount">KSh 0</span>
               </div>
               <div class="ticket-field mb-3">
                 <span class="label">Status</span>
@@ -127,7 +131,8 @@
             </div>
 
             <div class="ticket-actions">
-              <button class="btn btn-print rounded-0" onclick="window.print()"><i class="bi bi-printer"></i> Print / Save PDF</button>
+              <button class="btn btn-print rounded-0" id="btnPrintTicket"><i class="bi bi-printer"></i> Print</button>
+              <button class="btn btn-gradient rounded-0" id="btnDownloadTicket"><i class="bi bi-download"></i> Download PDF</button>
             </div>
 
             <p class="ticket-notice">This is a digital pass issued directly by the artist. Present the QR code at the venue entrance for verification. Each ticket can only be scanned once.</p>
@@ -272,10 +277,10 @@
         metaEl.textContent = when.when + ' · ' + ev.venue;
         codeEl.textContent = ticket.id;
         attendeeEl.textContent = ticket.attendeeName;
-        tierEl.textContent = ticket.tierName + ' · $' + ticket.tierPrice;
+        tierEl.textContent = ticket.tierName + ' · KSh ' + Number(ticket.tierPrice).toLocaleString('en-KE', {minimumFractionDigits:2});
         idValueEl.textContent = ticket.id;
         qtyEl.textContent = ticket.quantity || 1;
-        amountEl.textContent = '$' + Number(ticket.amount || 0).toFixed(2);
+        amountEl.textContent = 'KSh ' + Number(ticket.amount || 0).toLocaleString('en-KE', {minimumFractionDigits:2});
         statusEl.textContent = ticket.status === 'checked_in' ? 'Checked In' : 'Valid — Unused';
         statusEl.className = ticket.status === 'checked_in' ? 'badge-checked' : 'badge-valid';
         statusEl.style.display = 'inline-block';
@@ -324,13 +329,165 @@
               <h6 class="mb-1" style="color:var(--msanii-text);">${ev.title}</h6>
               <span class="badge ${t.status === 'checked_in' ? 'badge-checked' : 'badge-valid'}">${t.status === 'checked_in' ? 'Checked In' : 'Valid'}</span>
             </div>
-            <div class="small text-muted mb-2">${when.when} · ${ev.venue} · ${t.tierName} · $${t.tierPrice}</div>
+            <div class="small text-muted mb-2">${when.when} · ${ev.venue} · ${t.tierName} · KSh ${Number(t.tierPrice).toLocaleString('en-KE', {minimumFractionDigits:2})}</div>
             <a href="ticket.html?id=${encodeURIComponent(t.id)}" class="btn btn-gradient rounded-0 btn-sm">View Ticket</a>
           `;
           list.appendChild(item);
         });
         lookupResults.appendChild(list);
       }
+
+      async function downloadTicketPdf() {
+        const ticket = msaniiGetTicket(ticketId);
+        if (!ticket) {
+          console.warn('[Download] Ticket not found:', ticketId);
+          return;
+        }
+        const ev = msaniiGetEvent(ticket.eventId);
+        const when = ev ? msaniiEventWhen(ev) : { dateStr: '', timeStr: '' };
+
+        const jsPDF = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+        if (!jsPDF) { console.error('[Download] jsPDF not loaded'); return; }
+
+        const pdf = new jsPDF({ unit: 'px', format: [400, 560] });
+        const cardW = 348, cardH = 495;
+        const cardX = 26, cardY = 26;
+        const innerX = cardX + 16, innerW = cardW - 32;
+
+        // Brand colors
+        pdf.setFillColor(234, 0, 50);      // #ea0032
+        pdf.setDrawColor(226, 232, 240);   // #e2e8f0
+        pdf.setLineWidth(2);
+
+        // Card outline: fill then stroke
+        pdf.setFillColor(255, 255, 255);
+        pdf.rect(cardX, cardY, cardW, cardH, 'F');
+        pdf.setDrawColor(226, 232, 240);
+        pdf.rect(cardX, cardY, cardW, cardH, 'S');
+
+        // Stub strip (top repeating red/white)
+        pdf.setFillColor(234, 0, 50);
+        pdf.rect(cardX, cardY, cardW, 10, 'F');
+        pdf.setFillColor(255, 255, 255);
+        let sx = cardX;
+        while (sx < cardX + cardW) {
+          const w = Math.min(16, cardX + cardW - sx - 14);
+          if (w > 0) pdf.rect(sx + 14, cardY, w, 10, 'F');
+          sx += 30;
+        }
+
+        // Header block
+        pdf.setFillColor(244, 247, 251);
+        pdf.rect(innerX, cardY + 22, innerW, 64, 'F');
+        pdf.setDrawColor(226, 232, 240);
+        pdf.rect(innerX, cardY + 22, innerW, 64, 'S');
+
+        // Event title
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(12);
+        pdf.setTextColor(31, 41, 55);
+        pdf.text(ev ? ev.title : 'Event', innerX, cardY + 35);
+
+        // Meta
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(7.5);
+        pdf.setTextColor(100, 116, 139);
+        const meta = (when.dateStr || '') + ' · ' + (when.timeStr || '') + ' · ' + (ev ? ev.venue : '');
+        pdf.text(innerX, cardY + 47, meta);
+
+        // Ticket code badge
+        const code = String(ticket.id).toUpperCase();
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(7.5);
+        const codeW = 7 + code.length * 4.5 + 7;
+        const codeX = innerX + innerW - codeW;
+        const codeY = cardY + 34;
+        pdf.setFillColor(234, 0, 50);
+        pdf.rect(codeX, codeY, codeW, 16, 'F');
+        pdf.setTextColor(255, 255, 255);
+        pdf.text(code, codeX + 5, codeY + 10);
+
+        // Body fields
+        let y = cardY + 22 + 64 + 14;
+        const fields = [
+          ['Attendee', ticket.attendeeName],
+          ['Tier', ticket.tierName],
+          ['Ticket ID', code],
+          ['Quantity', String(ticket.quantity || 1)],
+          ['Amount Paid', 'KSh ' + Number(ticket.amount || 0).toLocaleString('en-KE', {minimumFractionDigits:2})],
+          ['Status', ticket.status === 'checked_in' ? 'Checked In' : 'Valid'],
+          ['Email', ticket.email || '—'],
+          ['Phone', ticket.phone || '—'],
+          ['Venue', ev ? ev.venue : '—'],
+          ['Doors', ev && ev.doors ? ev.doors : '—'],
+          ['Purchased', ticket.createdAt ? new Date(ticket.createdAt).toLocaleDateString() : '—'],
+        ];
+        pdf.setFont('helvetica', 'bold');
+        for (const [label, value] of fields) {
+          pdf.setFontSize(6);
+          pdf.setTextColor(100, 116, 139);
+          pdf.text(innerX, y, String(label).toUpperCase());
+          pdf.setFontSize(9);
+          pdf.setTextColor(31, 41, 55);
+          const valW = String(value).length * 5;
+          pdf.text(String(value), innerX + innerW - valW, y);
+          y += 15;
+        }
+
+        // QR section
+        y += 5;
+        pdf.setFontSize(6);
+        pdf.setTextColor(100, 116, 139);
+        pdf.text(innerX, y, 'SCAN AT GATE FOR ENTRY');
+        y += 10;
+
+        const qrSize = 70;
+        const qrCanvas = document.createElement('canvas');
+        qrCanvas.width = qrSize;
+        qrCanvas.height = qrSize;
+        // Attach temporarily so qrcode.js renders properly off-screen
+        qrCanvas.style.position = 'absolute';
+        qrCanvas.style.left = '-9999px';
+        qrCanvas.style.top = '-9999px';
+        document.body.appendChild(qrCanvas);
+
+        new QRCode(qrCanvas, {
+          text: ticket.id,
+          width: qrSize,
+          height: qrSize,
+          colorDark: '#000000',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H,
+        });
+
+        // Give qrcode.js a tick to finish rendering to canvas
+        await new Promise(resolve => setTimeout(resolve, 50));
+
+        const qrImg = qrCanvas.toDataURL('image/png');
+        qrCanvas.remove();
+        const qrX = innerX + (innerW - qrSize) / 2;
+        pdf.addImage(qrImg, 'PNG', qrX, y, qrSize, qrSize);
+        y += qrSize + 10;
+
+        pdf.setFontSize(6.5);
+        pdf.setTextColor(100, 116, 139);
+        pdf.text('Present this ticket at the gate for entry.', innerX + innerW / 2, y, { align: 'center' });
+        y += 8;
+        pdf.text('Each ticket can only be scanned once.', innerX + innerW / 2, y, { align: 'center' });
+
+        y += 16;
+
+        // Notice
+        pdf.setFontSize(6);
+        pdf.setTextColor(100, 116, 139);
+        const notice = 'This is a digital pass issued directly by Prince Indah. Present the QR code at the venue entrance for verification.';
+        pdf.text(innerX, y, notice);
+
+        pdf.save('ticket_' + ticket.id + '.pdf');
+      }
+
+      document.getElementById('btnPrintTicket')?.addEventListener('click', function () { window.print(); });
+      document.getElementById('btnDownloadTicket')?.addEventListener('click', downloadTicketPdf);
 
       if (!ticketId) {
         showLookup();

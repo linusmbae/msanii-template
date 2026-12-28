@@ -37,9 +37,9 @@ const DEFAULT_EVENT = {
   image: 'https://prince-indah.live/images/0/29860433/VividSingerattheMicrophone-SrDOA__4cGp3o7CY44Irzg.webp',
   totalCapacity: 165,
   tiers: [
-    { id: 'tier-1', name: 'Early Bird', price: 45, quantity: 100, sold: 34, perks: 'General admission · Early entry', active: true },
-    { id: 'tier-2', name: 'VIP Backstage', price: 120, quantity: 50, sold: 12, perks: 'Backstage access · Artist meet & greet · Priority entry', active: true },
-    { id: 'tier-3', name: 'VVIP Table', price: 350, quantity: 15, sold: 4, perks: 'Reserved table · Bottle service · VIP lounge access', active: true }
+    { id: 'tier-1', name: 'Early Bird', price: 6975, quantity: 100, sold: 34, perks: 'General admission · Early entry', active: true },
+    { id: 'tier-2', name: 'VIP Backstage', price: 18600, quantity: 50, sold: 12, perks: 'Backstage access · Artist meet & greet · Priority entry', active: true },
+    { id: 'tier-3', name: 'VVIP Table', price: 54250, quantity: 15, sold: 4, perks: 'Reserved table · Bottle service · VIP lounge access', active: true }
   ]
 };
 
@@ -56,8 +56,8 @@ const DEFAULT_EVENT_2 = {
   image: 'https://prince-indah.live/images/0/29874398/SmilingPerformerUnderWarmStageLights1-uB1fHzvkeP1IikXpqovqMA.webp',
   totalCapacity: 60,
   tiers: [
-    { id: 'tier-4', name: 'General Admission', price: 35, quantity: 45, sold: 8, perks: 'General admission · Early entry', active: true },
-    { id: 'tier-5', name: 'VIP Front Row', price: 90, quantity: 15, sold: 2, perks: 'Front row · Priority entry · Meet & greet', active: true }
+    { id: 'tier-4', name: 'General Admission', price: 5425, quantity: 45, sold: 8, perks: 'General admission · Early entry', active: true },
+    { id: 'tier-5', name: 'VIP Front Row', price: 13950, quantity: 15, sold: 2, perks: 'Front row · Priority entry · Meet & greet', active: true }
   ]
 };
 
@@ -74,8 +74,8 @@ const DEFAULT_EVENT_3 = {
   image: 'https://prince-indah.live/images/0/29875181/PassionateSingerUnderVibrantStageLights1-obwKF8RFxrkCGSMJvKrLgg.webp',
   totalCapacity: 80,
   tiers: [
-    { id: 'tier-6', name: 'General Admission', price: 30, quantity: 60, sold: 5, perks: 'General admission', active: true },
-    { id: 'tier-7', name: 'VIP', price: 80, quantity: 20, sold: 2, perks: 'VIP seating · Priority entry', active: true }
+    { id: 'tier-6', name: 'General Admission', price: 4650, quantity: 60, sold: 5, perks: 'General admission', active: true },
+    { id: 'tier-7', name: 'VIP', price: 12400, quantity: 20, sold: 2, perks: 'VIP seating · Priority entry', active: true }
   ]
 };
 
@@ -92,8 +92,8 @@ const DEFAULT_EVENT_4 = {
   image: 'https://prince-indah.live/images/0/29875201/JoyfulSingerinGreenandWhiteCap-O4Er6n02TsiXQNCdtc2oRA.webp',
   totalCapacity: 100,
   tiers: [
-    { id: 'tier-8', name: 'General Admission', price: 30, quantity: 80, sold: 6, perks: 'General admission', active: true },
-    { id: 'tier-9', name: 'VIP', price: 85, quantity: 20, sold: 3, perks: 'VIP seating · Priority entry', active: true }
+    { id: 'tier-8', name: 'General Admission', price: 4650, quantity: 80, sold: 6, perks: 'General admission', active: true },
+    { id: 'tier-9', name: 'VIP', price: 13175, quantity: 20, sold: 3, perks: 'VIP seating · Priority entry', active: true }
   ]
 };
 
@@ -110,8 +110,8 @@ const DEFAULT_EVENT_5 = {
   image: 'https://prince-indah.live/images/0/29875183/LaughingOrangeTracksuitHostatEvent1-AiAuTJAKHEk6mn48rs9KPA.webp',
   totalCapacity: 90,
   tiers: [
-    { id: 'tier-10', name: 'General Admission', price: 30, quantity: 70, sold: 4, perks: 'General admission', active: true },
-    { id: 'tier-11', name: 'VIP', price: 80, quantity: 20, sold: 1, perks: 'VIP seating · Priority entry', active: true }
+    { id: 'tier-10', name: 'General Admission', price: 4650, quantity: 70, sold: 4, perks: 'General admission', active: true },
+    { id: 'tier-11', name: 'VIP', price: 12400, quantity: 20, sold: 1, perks: 'VIP seating · Priority entry', active: true }
   ]
 };
 
@@ -128,9 +128,9 @@ const DEFAULT_EVENT_6 = {
   image: 'https://prince-indah.live/images/0/29875210/ElegantCouplePortraitinVibrantAttire-j6bMtMuuWuVE3AivC92LNw.webp',
   totalCapacity: 500,
   tiers: [
-    { id: 'tier-12', name: 'General Admission', price: 40, quantity: 400, sold: 20, perks: 'General admission', active: true },
-    { id: 'tier-13', name: 'VIP', price: 100, quantity: 80, sold: 5, perks: 'VIP seating · Priority entry', active: true },
-    { id: 'tier-14', name: 'VVIP', price: 250, quantity: 20, sold: 2, perks: 'VVIP lounge · Meet & greet', active: true }
+    { id: 'tier-12', name: 'General Admission', price: 6200, quantity: 400, sold: 20, perks: 'General admission', active: true },
+    { id: 'tier-13', name: 'VIP', price: 15500, quantity: 80, sold: 5, perks: 'VIP seating · Priority entry', active: true },
+    { id: 'tier-14', name: 'VVIP', price: 38750, quantity: 20, sold: 2, perks: 'VVIP lounge · Meet & greet', active: true }
   ]
 };
 
@@ -147,8 +147,8 @@ const DEFAULT_EVENT_7 = {
   image: 'https://prince-indah.live/images/0/29875208/FocusedSingerwithGlitteringMicrophone-SlUCdXQ76wEoUQmf61DJLg.webp',
   totalCapacity: 120,
   tiers: [
-    { id: 'tier-15', name: 'General Admission', price: 30, quantity: 90, sold: 3, perks: 'General admission', active: true },
-    { id: 'tier-16', name: 'VIP', price: 80, quantity: 30, sold: 1, perks: 'VIP seating · Priority entry', active: true }
+    { id: 'tier-15', name: 'General Admission', price: 4650, quantity: 90, sold: 3, perks: 'General admission', active: true },
+    { id: 'tier-16', name: 'VIP', price: 12400, quantity: 30, sold: 1, perks: 'VIP seating · Priority entry', active: true }
   ]
 };
 
@@ -165,9 +165,9 @@ const DEFAULT_EVENT_8 = {
   image: 'https://prince-indah.live/images/0/29875375/Red-HattedPerformerUnderStageLights2-VqQtk52SrKZ2tnJHdm5QBw.webp',
   totalCapacity: 300,
   tiers: [
-    { id: 'tier-17', name: 'Regular', price: 50, quantity: 200, sold: 10, perks: 'General admission', active: true },
-    { id: 'tier-18', name: 'VIP', price: 120, quantity: 80, sold: 4, perks: 'VIP seating · Priority entry', active: true },
-    { id: 'tier-19', name: 'VVIP', price: 300, quantity: 20, sold: 1, perks: 'VVIP lounge · Meet & greet · Bottle service', active: true }
+    { id: 'tier-17', name: 'Regular', price: 7750, quantity: 200, sold: 10, perks: 'General admission', active: true },
+    { id: 'tier-18', name: 'VIP', price: 18600, quantity: 80, sold: 4, perks: 'VIP seating · Priority entry', active: true },
+    { id: 'tier-19', name: 'VVIP', price: 46500, quantity: 20, sold: 1, perks: 'VVIP lounge · Meet & greet · Bottle service', active: true }
   ]
 };
 
@@ -178,7 +178,7 @@ const DEFAULT_PAYOUT = {
   accountHolder: 'Prince Indah',
   bank: 'M-Pesa / Equity Bank',
   accountNumber: '**** 7790',
-  currency: 'USD'
+  currency: 'KES'
 };
 
 /* ---------- low level helpers ---------- */
@@ -512,6 +512,7 @@ if (typeof window !== 'undefined') {
   msaniiSeed();
   msaniiSeedDemoRecords();
 }
+
 
 
 

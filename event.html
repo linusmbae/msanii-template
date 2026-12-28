@@ -21,15 +21,18 @@
         <img src="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" alt="Prince Indah" class="brand-mark-img" style="height:36px;width:36px;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:50%;background:#fff;border:1px solid #b91c1c;padding:2px;">
         <span>PRINCE INDAH</span>
       </a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+  <span class="toggler-line long"></span>
+  <span class="toggler-line mid"></span>
+  <span class="toggler-line short"></span>
+</button>
       <div class="collapse navbar-collapse" id="mainNav">
                         <ul class="navbar-nav ms-auto nav-links">
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
           <li class="nav-item"><a class="nav-link active" href="event.html">Events</a></li>
           <li class="nav-item"><a class="nav-link" href="tour-dates.html">Tour Dates</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
           <li class="nav-item"><a class="nav-link" href="bookings.html">Bookings</a></li>
           <li class="nav-item"><a class="nav-link" href="ticket.html">Lookup Ticket</a></li>
           <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
@@ -121,78 +124,10 @@
     })();
   </script>
 
-
-  <!-- Checkout Modal (shared) -->
-  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content rounded-0">
-        <div class="modal-header">
-          <h5 class="modal-title">Secure Checkout — <span id="checkoutTierName"></span></h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="trust-badge">
-            <i class="bi bi-shield-check-lg"></i>
-            <span>Direct Artist Checkout — 100% of funds wire directly to <strong id="checkoutArtistName">Prince Indah</strong>'s connected payout account.</span>
-          </div>
-          <form id="checkoutForm">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="form-label">Full Name</label>
-                <input type="text" class="form-control rounded-0" name="attendeeName" placeholder="Alex Rivera" required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">Email Address</label>
-                <input type="email" class="form-control rounded-0" name="email" placeholder="alex@example.com" required>
-              </div>
-              <div class="col-12">
-                <label class="form-label">Phone Number</label>
-                <input type="tel" class="form-control rounded-0" name="phone" placeholder="+254 727 779 069" required>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">Ticket Tier</label>
-                <select class="form-select rounded-0" name="tierId" id="checkoutTierSelect" required></select>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label">Quantity</label>
-                <select class="form-select rounded-0" name="quantity" id="checkoutQuantity">
-                  <option value="1">1 Ticket</option>
-                  <option value="2">2 Tickets</option>
-                  <option value="4">4 Tickets</option>
-                </select>
-              </div>
-            </div>
-            <div class="mb-3">
-              <label class="form-label">Payment Method</label>
-              <div class="payment-options">
-                <label class="payment-option active rounded-0"><input type="radio" name="paymentMethod" value="card" checked><i class="bi bi-credit-card"></i>Card</label>
-                <label class="payment-option rounded-0"><input type="radio" name="paymentMethod" value="mobile"><i class="bi bi-phone"></i>Mobile Money</label>
-                <label class="payment-option rounded-0"><input type="radio" name="paymentMethod" value="bank"><i class="bi bi-building"></i>Bank Transfer</label>
-              </div>
-            </div>
-            <div class="text-end mt-3" id="checkoutTotal"></div>
-          </form>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-ghost rounded-0" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-gradient rounded-0 px-4" id="checkoutPayBtn">
-            <span class="pay-label">Pay &amp; Get Ticket</span>
-            <span class="processing-spinner d-none" id="checkoutSpinner">
-              <span class="spinner-border spinner-border-sm" role="status"></span> Processing…
-            </span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/state.js"></script>
-  <script src="assets/js/checkout.js"></script>
   <script>
     (function () {
-      const artist = msaniiGetArtist();
-      document.getElementById('checkoutArtistName').textContent = artist.name;
       document.getElementById('year').textContent = new Date().getFullYear();
 
       const grid = document.getElementById('eventsGrid');

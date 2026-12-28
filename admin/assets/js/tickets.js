@@ -15,7 +15,7 @@
   var currentEventId = null;
   var dt = null;
 
-  function fmtMoney(n) { return '$' + Number(n || 0).toFixed(2); }
+  function fmtMoney(n) { return 'KSh ' + Number(n || 0).toLocaleString('en-KE', {minimumFractionDigits:2}); }
 
   function getCurrentEventId() {
     var events = msaniiGetEvents();
@@ -219,3 +219,5 @@
   }
 
 })();
+
+

@@ -17,9 +17,11 @@
         <img src="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" alt="Prince Indah" class="brand-mark-img" style="height:36px;width:36px;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:50%;background:#fff;border:1px solid #b91c1c;padding:2px;">
         <span>PRINCE INDAH</span>
       </a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+  <span class="toggler-line long"></span>
+  <span class="toggler-line mid"></span>
+  <span class="toggler-line short"></span>
+</button>
       <div class="collapse navbar-collapse" id="mainNav">
                         <ul class="navbar-nav ms-auto nav-links">
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
@@ -192,17 +194,64 @@
       });
     })();
 
-    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+    document.getElementById('bookingForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       var f = e.target;
-      var subject = 'Booking request: ' + f.eventType.value + ' — ' + f.date.value + ' — ' + f.venue.value;
-      var body = 'Name: ' + f.fullName.value + '\nEmail: ' + f.email.value + '\nPhone: ' + f.phone.value +
-        '\nType: ' + f.eventType.value + '\nDate: ' + f.date.value + '\nVenue/City: ' + f.venue.value +
-        '\n\n' + f.message.value;
       var status = document.getElementById('bookingStatus');
-      status.innerHTML = '<div class="alert alert-success rounded-0 mb-0">Your email app should have opened with the request. If it did not, email bookings@prince-indah.live or WhatsApp +254 727 779 069.</div>';
-      window.location.href = 'mailto:bookings@prince-indah.live?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var btn = f.querySelector('button[type="submit"]');
+      var origBtnText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      var name = f.fullName.value.trim();
+      var email = f.email.value.trim();
+      var phone = f.phone.value.trim();
+      var eventType = f.eventType.value.trim();
+      var date = f.date.value.trim();
+      var venue = f.venue.value.trim();
+      var message = f.message.value.trim();
+
+      var confirmationBody = `
+        <p>Thank you, <strong>${escapeHtml(name)}!</strong> We've received your booking request.</p>
+        <p><strong>Event Type:</strong> ${escapeHtml(eventType)}</p>
+        <p><strong>Date:</strong> ${escapeHtml(date)}</p>
+        <p><strong>Venue / City:</strong> ${escapeHtml(venue)}</p>
+        <p><strong>Details:</strong><br>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
+        <p>Our team will confirm availability and send a quote within 1 business day.</p>
+        <p style="color: #64748b; font-size: 14px;">— Prince Indah &amp; the Msanii Team</p>
+      `;
+
+      try {
+        await fetch('includes/send-email.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            to: email,
+            subject: 'We received your booking request — Prince Indah',
+            body: confirmationBody,
+            fromName: 'Prince Indah',
+            fromEmail: 'info@siasainsight.co.ke',
+            replyTo: 'bookings@prince-indah.live'
+          })
+        });
+
+        status.innerHTML = '<div class="alert alert-success rounded-0 mb-0">A confirmation has been emailed to you.</div>';
+        f.reset();
+      } catch (err) {
+        status.innerHTML = '<div class="alert alert-danger rounded-0 mb-0">Failed to send. Please email bookings@prince-indah.live directly.</div>';
+        console.error('[Booking Email]', err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origBtnText;
+      }
     });
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      var div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
 </body>

@@ -139,7 +139,7 @@
         metaEl.textContent = when.when + ' · ' + ev.venue;
         codeEl.textContent = ticket.id;
         attendeeEl.textContent = ticket.attendeeName;
-        tierEl.textContent = ticket.tierName + ' · $' + ticket.tierPrice;
+        tierEl.textContent = ticket.tierName + ' · KSh ' + Number(ticket.tierPrice).toLocaleString('en-KE', {minimumFractionDigits:2});
         idValueEl.textContent = ticket.id;
         statusEl.textContent = ticket.status === 'checked_in' ? 'Checked In' : 'Valid — Unused';
         statusEl.className = ticket.status === 'checked_in' ? 'badge-checked' : 'badge-valid';

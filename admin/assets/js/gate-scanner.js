@@ -35,7 +35,7 @@
     detTicketCode.textContent = ticket.id;
     detTicketId.textContent = ticket.id;
     detAttendee.textContent = ticket.attendeeName;
-    detTier.textContent = ticket.tierName + ' · $' + ticket.tierPrice;
+    detTier.textContent = ticket.tierName + ' · KSh ' + Number(ticket.tierPrice).toLocaleString('en-KE', {minimumFractionDigits:2});
 
     var isCheckedIn = ticket.status === 'checked_in';
     detStatusMsg.textContent = isCheckedIn

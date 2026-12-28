@@ -1,6 +1,6 @@
 /* Dashboard - KPIs and charts (API-driven) */
 (function () {
-  function fmtMoney(n) { return '$' + Number(n || 0).toFixed(2); }
+  function fmtMoney(n) { return 'KSh ' + Number(n || 0).toLocaleString('en-KE', {minimumFractionDigits:2}); }
 
   function renderKPIs() {
     var kpiRow = document.getElementById('kpiRow');
@@ -124,3 +124,5 @@
   });
 
 })();
+
+
