@@ -17,17 +17,18 @@
         <span>PRINCE INDAH</span>
       </a>
       <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-  <span class="toggler-line long"></span>
-  <span class="toggler-line mid"></span>
-  <span class="toggler-line short"></span>
-</button>
+        <span class="toggler-line long"></span>
+        <span class="toggler-line mid"></span>
+        <span class="toggler-line short"></span>
+      </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto nav-links">
           <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
           <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
           <li class="nav-item"><a class="nav-link" href="tour-dates.html">Tour Dates</a></li>
-          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="music-videos.html">Music Videos</a></li>
           <li class="nav-item"><a class="nav-link" href="bookings.html">Bookings</a></li>
           <li class="nav-item"><a class="nav-link" href="ticket.html">Lookup Ticket</a></li>
           <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
@@ -36,8 +37,10 @@
     </div>
   </nav>
 
-  <section class="section" style="padding-top: 120px; padding-bottom: 20px;">
+  <section class="gallery-hero" style="padding-top: 120px; padding-bottom: 60px;">
     <div class="container">
+      <h1>Gallery</h1>
+      <p>A look back at our concerts, backstage moments, and event celebrations with Prince Indah.</p>
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb mb-0">
           <li class="breadcrumb-item"><a href="index.html">Home</a></li>
@@ -49,6 +52,12 @@
 
   <section class="section" style="padding-top: 20px;">
     <div class="container">
+      <div class="text-center mb-4">
+        <button class="filter-btn active" data-filter="*">All</button>
+        <button class="filter-btn" data-filter="concert">Concerts</button>
+        <button class="filter-btn" data-filter="backstage">Backstage</button>
+        <button class="filter-btn" data-filter="events">Events</button>
+      </div>
       <div class="row g-3" id="galleryGrid"></div>
     </div>
   </section>
@@ -61,7 +70,7 @@
             <img src="https://prince-indah.live/images/32x32/29877241/RegalAfricanPortraitwithLion-Vrjiku2UqbafGr1Qeuhe2Q.png" alt="Prince Indah" style="height:36px;width:36px;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:50%;background:#fff;border:1px solid #b91c1c;padding:2px;">
             <span class="footer-brand-text">PRINCE INDAH</span>
           </div>
-          <p class="small mb-0">Artist-owned ticketing &amp; QR verification for <strong>Prince Indah</strong> — Ohangla &amp; Afro-Rhumba. Buy direct, scan at the gate.</p>
+          <p class="small mb-0">Prince Indah is a Kenyan musician, songwriter and composer celebrated for his contribution to Ohangla and Afro-Rhumba. Born Evance Ochieng Owino in Murumba Village, Siaya County, his sound brings together traditional rhythms, modern arrangements and relatable storytelling — with every ticket going straight to the artist.</p>
         </div>
         <div class="col-md-2">
           <h6 class="footer-heading">Explore</h6>
@@ -114,6 +123,15 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
     (function () {
+      var nav = document.querySelector('.navbar');
+      if (!nav) return;
+      var onScroll = function () {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+      };
+      window.addEventListener('scroll', onScroll);
+      onScroll();
+    })();
+    (function () {
       var c = document.getElementById('fabContainer');
       var m = document.getElementById('fabMain');
       if (!c || !m) return;
@@ -128,25 +146,42 @@
     })();
     (function () {
       var imgs = [
-        'https://prince-indah.live/images/1049/29875375/Red-HattedPerformerUnderStageLights2-VqQtk52SrKZ2tnJHdm5QBw.webp',
-        'https://prince-indah.live/images/1075/29875201/JoyfulSingerinGreenandWhiteCap-O4Er6n02TsiXQNCdtc2oRA.webp',
-        'https://prince-indah.live/images/890/29875183/LaughingOrangeTracksuitHostatEvent1-AiAuTJAKHEk6mn48rs9KPA.webp',
-        'https://prince-indah.live/images/1200/29875210/ElegantCouplePortraitinVibrantAttire-j6bMtMuuWuVE3AivC92LNw.webp',
-        'https://prince-indah.live/images/880/29875181/PassionateSingerUnderVibrantStageLights1-obwKF8RFxrkCGSMJvKrLgg.webp',
-        'https://prince-indah.live/images/881/29875208/FocusedSingerwithGlitteringMicrophone-SlUCdXQ76wEoUQmf61DJLg.webp',
-        'https://prince-indah.live/images/1200/29875211/AcademicCeremonyinaMediaOffice-li99_fgfNW7byXJD8PV2Eg.webp',
-        'https://prince-indah.live/images/1200/29875188/SmilingPassengerinLuxurySUV-RORzp0kc8ubaCevRc5xZkA.webp',
-        'https://prince-indah.live/images/841/29875182/SmilingDrummerataVibrantEvent1-Z0anSUGAKiNxDKX9kRfiiA.webp',
-        'https://prince-indah.live/images/966/29875186/LiveConcertwithSaxophoneandLEDPortraits1-x4fnZstED6bUG_05QRC1fw.webp',
-        'https://prince-indah.live/images/1155/29873707/FocusedSingerUnderColorfulStageLights1-RNKjnozGkincBxkefTP50g.webp',
-        'https://prince-indah.live/images/1061/29874430/CharismaticPerformerUnderPurpleStageLights11-LQ9qnHiTxXH3EBF5WPdQhA.png'
+        {src:'https://prince-indah.live/images/1049/29875375/Red-HattedPerformerUnderStageLights2-VqQtk52SrKZ2tnJHdm5QBw.webp', cat:'concert', desc:'Red-hatted performer under stage lights during the show.'},
+        {src:'https://prince-indah.live/images/1075/29875201/JoyfulSingerinGreenandWhiteCap-O4Er6n02TsiXQNCdtc2oRA.webp', cat:'concert', desc:'Joyful singer in a green-and-white cap mid-performance.'},
+        {src:'https://prince-indah.live/images/890/29875183/LaughingOrangeTracksuitHostatEvent1-AiAuTJAKHEk6mn48rs9KPA.webp', cat:'events', desc:'Laughing host in an orange tracksuit at the event.'},
+        {src:'https://prince-indah.live/images/1200/29875210/ElegantCouplePortraitinVibrantAttire-j6bMtMuuWuVE3AivC92LNw.webp', cat:'events', desc:'Elegant couple in vibrant attire at the celebration.'},
+        {src:'https://prince-indah.live/images/880/29875181/PassionateSingerUnderVibrantStageLights1-obwKF8RFxrkCGSMJvKrLgg.webp', cat:'concert', desc:'Passionate singer under vibrant stage lighting.'},
+        {src:'https://prince-indah.live/images/881/29875208/FocusedSingerwithGlitteringMicrophone-SlUCdXQ76wEoUQmf61DJLg.webp', cat:'concert', desc:'Focused singer holding a glittering microphone.'},
+        {src:'https://prince-indah.live/images/1200/29875211/AcademicCeremonyinaMediaOffice-li99_fgfNW7byXJD8PV2Eg.webp', cat:'events', desc:'Ceremony captured in the media office.'},
+        {src:'https://prince-indah.live/images/1200/29875188/SmilingPassengerinLuxurySUV-RORzp0kc8ubaCevRc5xZkA.webp', cat:'backstage', desc:'Smiling passenger in a luxury SUV.'},
+        {src:'https://prince-indah.live/images/841/29875182/SmilingDrummerataVibrantEvent1-Z0anSUGAKiNxDKX9kRfiiA.webp', cat:'backstage', desc:'Smiling drummer at a vibrant event.'},
+        {src:'https://prince-indah.live/images/966/29875186/LiveConcertwithSaxophoneandLEDPortraits1-x4fnZstED6bUG_05QRC1fw.webp', cat:'concert', desc:'Live concert with saxophone and LED portraits.'},
+        {src:'https://prince-indah.live/images/1155/29873707/FocusedSingerUnderColorfulStageLights1-RNKjnozGkincBxkefTP50g.webp', cat:'concert', desc:'Focused singer under colorful stage lights.'},
+        {src:'https://prince-indah.live/images/1061/29874430/CharismaticPerformerUnderPurpleStageLights11-LQ9qnHiTxXH3EBF5WPdQhA.png', cat:'backstage', desc:'Charismatic performer under purple stage lights.'}
       ];
       var grid = document.getElementById('galleryGrid');
-      imgs.forEach(function (src, i) {
-        var col = document.createElement('div');
-        col.className = 'col-6 col-md-4 col-lg-3';
-        col.innerHTML = '<div class="gallery-item"><img src="' + src + '" alt="Prince Indah" style="width:100%;height:220px;object-fit:cover;" loading="lazy" data-src="' + src + '" data-index="' + i + '"><i class="bi bi-zoom-in zoom-icon"></i></div>';
-        grid.appendChild(col);
+      var currentItems = [];
+      function render(filter) {
+        grid.innerHTML = '';
+        currentItems = [];
+        imgs.forEach(function (item, i) {
+          if (filter !== '*' && item.cat !== filter) return;
+          currentItems.push({item: item, index: i});
+          var col = document.createElement('div');
+          col.className = 'col-6 col-md-4 col-lg-3';
+          col.innerHTML = '<div class="gallery-item"><img src="' + item.src + '" alt="Prince Indah" style="width:100%;height:220px;object-fit:cover;" loading="lazy" data-src="' + item.src + '" data-index="' + i + '"><span class="gallery-badge">' + (item.cat === 'concert' ? 'Concert' : item.cat === 'backstage' ? 'Backstage' : 'Events') + '</span><span class="gallery-desc">' + item.desc + '</span><i class="bi bi-zoom-in zoom-icon"></i></div>';
+          grid.appendChild(col);
+        });
+      }
+      render('*');
+
+      document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          render(btn.getAttribute('data-filter'));
+          if (lightbox.classList.contains('active')) closeLightbox();
+        });
       });
 
       // Lightbox modal for viewing pictures
@@ -159,13 +194,22 @@
       var lbClose = lightbox.querySelector('.lightbox-close');
       var lbPrev = lightbox.querySelector('.lightbox-prev');
       var lbNext = lightbox.querySelector('.lightbox-next');
-      var currentIndex = 0;
+      var lbCaption = lightbox.querySelector('.lightbox-caption');
+      var currentPosition = 0;
+
+      function renderLightbox() {
+        var entry = currentItems[currentPosition];
+        if (!entry) return;
+        lbImg.src = entry.item.src;
+        lbCaption.textContent = entry.item.desc;
+      }
 
       function openLightbox(index) {
-        currentIndex = index;
-        lbImg.src = imgs[currentIndex];
+        var position = currentItems.findIndex(function (entry) { return entry.index === index; });
+        currentPosition = position >= 0 ? position : 0;
         lightbox.classList.add('active');
         document.body.style.overflow = 'hidden';
+        renderLightbox();
       }
 
       function closeLightbox() {
@@ -174,13 +218,13 @@
       }
 
       function showPrev() {
-        currentIndex = (currentIndex - 1 + imgs.length) % imgs.length;
-        lbImg.src = imgs[currentIndex];
+        currentPosition = (currentPosition - 1 + currentItems.length) % currentItems.length;
+        renderLightbox();
       }
 
       function showNext() {
-        currentIndex = (currentIndex + 1) % imgs.length;
-        lbImg.src = imgs[currentIndex];
+        currentPosition = (currentPosition + 1) % currentItems.length;
+        renderLightbox();
       }
 
       grid.addEventListener('click', function (e) {
@@ -202,8 +246,13 @@
       });
     })();
   </script>
+<script src="assets/js/nav.js"></script>
 </body>
 </html>
+
+
+
+
 
 
 

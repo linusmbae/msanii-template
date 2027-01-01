@@ -114,10 +114,11 @@ h1, h2, h3, h4, h5 { font-weight: 700; letter-spacing: -0.01em; }
 
 /* ---------- navbar ---------- */
 .navbar {
-  background: #ffffff;
-  border-bottom: 1px solid var(--msanii-border);
+  background: transparent;
+  border-bottom: 0;
   padding-top: 0.9rem;
   padding-bottom: 0.9rem;
+  transition: background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 .navbar .brand {
@@ -143,8 +144,20 @@ h1, h2, h3, h4, h5 { font-weight: 700; letter-spacing: -0.01em; }
   color: var(--msanii-text-muted);
   font-weight: 500;
   padding: 0.5rem 0.9rem;
-  border-radius: var(--radius-sm);
   transition: var(--transition);
+}
+
+.navbar .nav-links .nav-link {
+  color: #fff;
+}
+.navbar .brand {
+  color: #fff;
+}
+.navbar.scrolled .nav-links .nav-link {
+  color: var(--msanii-text-muted);
+}
+.navbar.scrolled .brand {
+  color: var(--msanii-text);
 }
 
 .nav-links .nav-link:hover, .nav-links .nav-link.active {
@@ -1113,6 +1126,12 @@ table.dataTable tbody tr:hover {
   border-radius: 2px;
   transition: all 0.25s ease;
 }
+.navbar .custom-toggler .toggler-line {
+  background-color: #fff;
+}
+.navbar.scrolled .custom-toggler .toggler-line {
+  background-color: #1f2937;
+}
 .custom-toggler .toggler-line.long { width: 24px; }
 .custom-toggler .toggler-line.mid { width: 16px; }
 .custom-toggler .toggler-line.short { width: 10px; }
@@ -1206,17 +1225,148 @@ table.dataTable tbody tr:hover {
   font-size: 14px;
 }
 
+.filter-btn {
+  color: var(--msanii-text-muted);
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  transition: var(--transition);
+}
+.filter-btn:hover, .filter-btn.active {
+  color: var(--msanii-primary);
+  background: var(--msanii-surface-2);
+}
+
+/* ---------- navbar scroll effect ---------- */
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+.navbar.scrolled .nav-links .nav-link {
+  color: var(--msanii-text-muted);
+}
+.navbar.scrolled .nav-links .nav-link:hover,
+.navbar.scrolled .nav-links .nav-link.active {
+  color: var(--msanii-primary);
+  background: var(--msanii-surface-2);
+}
+
+.breadcrumb-item a:first-child {
+  color: #e40032;
+}
+.breadcrumb-item + .breadcrumb-item::before {
+  color: #fff;
+}
+
+/* ---------- gallery page hero ---------- */
+.gallery-hero {
+  min-height: 320px;
+  display: flex;
+  align-items: flex-end;
+  background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://prince-indah.live/images/966/29875186/LiveConcertwithSaxophoneandLEDPortraits1-x4fnZstED6bUG_05QRC1fw.webp') top center/cover no-repeat;
+  color: #fff;
+  position: relative;
+  text-align: center;
+  align-items: center;
+}
+.gallery-hero .container {
+  width: 100%;
+}
+.gallery-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 8px;
+  color: #fff;
+}
+.gallery-hero p {
+  font-size: 1.05rem;
+  opacity: 0.95;
+  max-width: 620px;
+  margin: 0 auto 12px;
+  color: #fff;
+}
+.gallery-hero .breadcrumb {
+  margin-bottom: 0;
+  justify-content: center;
+}
+.gallery-hero .breadcrumb-item,
+.gallery-hero .breadcrumb-item a {
+  color: #fff;
+}
+.gallery-hero .breadcrumb-item a:first-child {
+  color: #e40032;
+}
+.gallery-hero .breadcrumb-item + .breadcrumb-item::before {
+  color: #fff;
+}
+.gallery-hero .breadcrumb-item.active {
+  color: #fff;
+}
+
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 40px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.gallery-item:hover .play-icon {
+  opacity: 1;
+}
+
+/* ---------- featured in ---------- */
+.featured-card {
+  border: 1px solid var(--msanii-border);
+  border-radius: 0;
+  padding: 20px;
+  transition: var(--transition);
+}
+.featured-card:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  transform: translateY(-3px);
+}
+.featured-badge {
+  display: inline-block;
+  background: rgba(234, 0, 50, 0.9);
+  color: #fff;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  margin-bottom: 10px;
+}
+
 /* Gallery item hover effects */
 .gallery-item {
   position: relative;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 0;
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .gallery-item:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.gallery-item:hover::after {
+  opacity: 1;
 }
 .gallery-item img {
   transition: transform 0.4s ease;
@@ -1228,16 +1378,58 @@ table.dataTable tbody tr:hover {
   position: absolute;
   top: 50%;
   left: 50%;
+  z-index: 2;
   transform: translate(-50%, -50%);
   color: #fff;
   font-size: 22px;
-  background: rgba(234, 0, 50, 0.9);
-  padding: 8px;
+  background: none;
+  padding: 0;
   border-radius: 4px;
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
 }
+.gallery-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  background: rgba(234, 0, 50, 0.9);
+  color: #fff;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.gallery-item:hover .gallery-badge {
+  opacity: 1;
+}
+.gallery-desc {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: #fff;
+  font-size: 12px;
+  padding: 30px 10px 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.gallery-item:hover .gallery-desc {
+  opacity: 1;
+}
 .gallery-item:hover .zoom-icon {
   opacity: 1;
 }
+.gallery-item:hover .gallery-caption {
+  opacity: 1;
+}
+
+
